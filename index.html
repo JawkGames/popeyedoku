@@ -211,12 +211,13 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   position:absolute;inset:0;width:100%;height:100%;display:block;
   pointer-events:none;z-index:8;
 }
-.grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--n),1fr);touch-action:none}
 
-/* hücre = gerçek tuş; içinde ahşap güverte karesi (tıklanınca kırılıp alttaki denizi gösterir) */
+/* hücre = gerçek tuş; içinde ahşap güverte karesi (tıklanınca veya parmak sürtünce kırılıp alttaki denizi gösterir) */
 .cell{
   position:relative;display:block;width:100%;aspect-ratio:1;
   margin:0;padding:0;border:0;background:none;border-radius:18%;
+  touch-action:none;
 }
 .cell:focus-visible{outline:.7em solid #ffe48a;outline-offset:-.5em}
 .cell.lift{z-index:4}
@@ -269,7 +270,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .img-btn > img{display:block;width:calc(72*var(--u));height:calc(72*var(--u))}
 .img-btn:active:not(:disabled){transform:translateY(calc(2*var(--u))) scale(.95)}
 .img-btn:disabled{opacity:.55;filter:grayscale(.35)}
-.img-btn > .ad-mark{position:absolute;right:calc(-4*var(--u));top:calc(-4*var(--u));width:calc(30*var(--u));height:calc(30*var(--u));pointer-events:none;
+.img-btn > .vid-mark{position:absolute;right:calc(-4*var(--u));top:calc(-4*var(--u));width:calc(30*var(--u));height:calc(30*var(--u));pointer-events:none;
   filter:drop-shadow(0 calc(1*var(--u)) calc(2*var(--u)) rgba(20,30,50,.35))}
 .img-btn > .badge{
   position:absolute;top:calc(-4*var(--u));right:calc(-4*var(--u));left:auto;bottom:auto;
@@ -299,9 +300,9 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .overlay[hidden]{display:none}
 .card{
   --cw:min(88vw,calc(360*var(--u)));
-  position:relative;width:var(--cw);aspect-ratio:645/375;
-  /* içerik parşömen alanda */
-  padding:calc(var(--cw) * .11) 10% calc(var(--cw) * .09);
+  position:relative;width:var(--cw);min-height:calc(var(--cw) * 375 / 645);
+  /* yatay padding % yerine --cw tabanlı: geniş masaüstü ekranda asla kaymaz/sıkışmaz */
+  padding:calc(var(--cw) * .13) calc(var(--cw) * .10) calc(var(--cw) * .11);
   text-align:center;color:var(--ink);
   background:url(ui-kart.webp) center/100% 100% no-repeat;
   filter:drop-shadow(0 calc(10*var(--u)) calc(24*var(--u)) rgba(10,30,52,.42));
@@ -313,12 +314,12 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .card p b{color:#0e648a;font-weight:800}
 .card .acts{display:flex;flex-direction:column;align-items:center;gap:calc(10*var(--u))}
 /* yan yana iki tuş: solda Tekrar oyna, sağda Sonraki bölüm */
-.card .acts.pair{flex-direction:row;justify-content:center;gap:calc(8*var(--u))}
+.card .acts.pair{flex-direction:row;justify-content:center;gap:calc(8*var(--u));width:100%}
 .card .acts.pair button{flex:1 1 0;min-width:0;max-width:calc(150*var(--u));height:calc(50*var(--u));padding:calc(3*var(--u)) calc(8*var(--u)) 0;font-size:calc(16*var(--u));font-size:min(calc(17*var(--u)),4.3vw);white-space:nowrap}
-.ad-btn{border:0;padding:calc(4*var(--u));margin:0;background:none;border-radius:calc(22*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(6*var(--u))}
-.ad-btn img{display:block;width:calc(72*var(--u));height:calc(72*var(--u));border-radius:50%;transition:transform .1s}
-.ad-btn .cap{font-size:calc(18*var(--u));font-weight:800;line-height:1.15;color:var(--ink);max-width:11em}
-.ad-btn:active img{transform:scale(.94)}
+.rew-btn{border:0;padding:calc(4*var(--u));margin:0;background:none;border-radius:calc(22*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(6*var(--u))}
+.rew-btn img{display:block;width:calc(72*var(--u));height:calc(72*var(--u));border-radius:50%;transition:transform .1s}
+.rew-btn .cap{font-size:calc(17*var(--u));font-weight:800;line-height:1.15;color:var(--ink);max-width:13em}
+.rew-btn:active img{transform:scale(.94)}
 /* yuvarlak simge tuşları (duraklat / ayarlar / can bitti kartı) */
 .icon-row{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:calc(10*var(--u)) calc(16*var(--u))}
 .ic-btn{border:0;padding:calc(4*var(--u));margin:0;background:none;border-radius:calc(18*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(5*var(--u));min-width:calc(72*var(--u))}
@@ -331,17 +332,17 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .card.menu{
   aspect-ratio:auto;min-height:calc(var(--cw) * 375 / 645);
   display:block;
-  padding:calc(var(--cw) * .17) 11% calc(var(--cw) * .16);
+  padding:calc(var(--cw) * .16) calc(var(--cw) * .10) calc(var(--cw) * .15);
 }
 .card.menu h2{margin:0 0 calc(10*var(--u));text-align:center}
-.row-list{display:block;width:calc(216*var(--u));max-width:100%;margin:0 auto}
+.row-list{display:block;width:calc(224*var(--u));max-width:100%;margin:0 auto}
 .row-btn{
   display:block;width:100%;min-height:calc(52*var(--u));margin:0 0 calc(10*var(--u));
   border:0;padding:0;background:none;border-radius:calc(28*var(--u));text-align:left;
 }
 .row-btn:last-child{margin-bottom:0}
 .rb-in{display:flex;align-items:center;width:100%}
-.row-btn img{display:block;flex:0 0 calc(56*var(--u));width:calc(56*var(--u));height:calc(56*var(--u));border-radius:50%;margin-right:calc(12*var(--u));margin-inline-end:calc(12*var(--u));margin-inline-start:0;transition:transform .1s}
+.row-btn img{display:block;flex:0 0 calc(54*var(--u));width:calc(54*var(--u));height:calc(54*var(--u));border-radius:50%;margin-right:calc(12*var(--u));margin-inline-end:calc(12*var(--u));margin-inline-start:0;transition:transform .1s}
 .card[dir=rtl] .row-btn{text-align:right}
 html:lang(ar) *,html:lang(ur) *,html:lang(hi) *,html:lang(bn) *,html:lang(zh-Hans) *{letter-spacing:0 !important}
 .row-btn .cap{flex:1 1 auto;min-width:0;font-size:calc(20*var(--u));font-weight:800;line-height:1.1;color:var(--ink);white-space:nowrap}
@@ -358,12 +359,12 @@ html:lang(ar) *,html:lang(ur) *,html:lang(hi) *,html:lang(bn) *,html:lang(zh-Han
   -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
 .celeb-sp{position:relative;display:block;height:100%;width:auto;background-repeat:no-repeat;
   filter:drop-shadow(0 calc(4*var(--u)) calc(6*var(--u)) rgba(20,38,60,.34))}
-.card.has-celeb{padding-top:calc(var(--cw) * .11 + 12*var(--u));padding-bottom:calc(var(--cw) * .09 + 8*var(--u))}
+.card.has-celeb{padding-top:calc(var(--cw) * .13 + 12*var(--u));padding-bottom:calc(var(--cw) * .11 + 8*var(--u))}
 /* kazandın kartı: kupa */
 .win-cup{display:block;height:calc(54*var(--u));width:auto;margin:0 auto calc(4*var(--u))}
 /* yerleşik reklam kartı (SDK yokken) */
-.ad-bar{width:80%;height:calc(12*var(--u));margin:calc(10*var(--u)) auto calc(2*var(--u));border-radius:calc(6*var(--u));background:#e7d7bd;overflow:hidden}
-.ad-bar i{display:block;width:100%;height:100%;border-radius:calc(6*var(--u));background:linear-gradient(90deg,#1894b8,#27c2d6);transform-origin:left center;animation:adBar 2s linear both}
+.rew-bar{width:80%;height:calc(12*var(--u));margin:calc(10*var(--u)) auto calc(2*var(--u));border-radius:calc(6*var(--u));background:#e7d7bd;overflow:hidden}
+.rew-bar i{display:block;width:100%;height:100%;border-radius:calc(6*var(--u));background:linear-gradient(90deg,#1894b8,#27c2d6);transform-origin:left center;animation:adBar 2s linear both}
 @keyframes adBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .card:focus{outline:none}
 .main-btn,.txt-btn{
@@ -437,8 +438,8 @@ html:lang(ar) *,html:lang(ur) *,html:lang(hi) *,html:lang(bn) *,html:lang(zh-Han
   .tile.pop,.tile.shake,.card,.sparkle,.tut-box,.pet{animation:none}
   .tut-hand{animation:none}
   .cell.glow::after{animation:none;opacity:1}
-  .img-btn,.ui-btn,.main-btn,.txt-btn,.ad-btn img,.ic-btn img,.row-btn img{transition:none}
-  .ad-bar i{animation:none}
+  .img-btn,.ui-btn,.main-btn,.txt-btn,.rew-btn img,.ic-btn img,.row-btn img{transition:none}
+  .rew-bar i{animation:none}
 }
 
 /* Android uygulaması: tam ekran tuşu yok; bant = gerçek AdMob banner yüksekliği (--adh, bannerAdSizeChanged), gri benzetici şerit yok */
@@ -517,7 +518,7 @@ html.native .sim-banner{display:none!important}
     </button>
     <button class="img-btn" type="button" id="btnSkip" aria-label="Bölümü geç">
       <img src="ik-oynat.webp" width="128" height="128" alt="">
-      <img class="ad-mark" src="ik-reklam.webp" width="160" height="160" alt="">
+      <img class="vid-mark" src="ik-reklam.webp" width="160" height="160" alt="">
     </button>
   </div>
   </section>
@@ -1596,7 +1597,67 @@ function startPet(el) {
    Aynı kareye DOUBLE_TAP_MS içinde 2. dokunuş: 1. dokunuşun değişikliği geri alınır, kare açılır. */
 var DOUBLE_TAP_MS = 300;
 var lastTap = null;                /* { v, s, t, prev } : son tek dokunuş */
+var suppressClickUntil = 0;
+var dragState = null;
+
+function crackClosedCell(r, c) {
+  if (!canPlay()) return;
+  if (MODE === 'tut' && !tutAllows(r, c)) return;
+  var v = view.cells[r] && view.cells[r][c];
+  if (!v || v.busy) return;
+  if (S.cells[r][c] !== 'closed') return;  /* yalnızca sağlam tahtayı 1 kez kırar; ikinci kırma yapmaz */
+  S.cells[r][c] = 'paw';
+  paintCell(r, c);
+  playPop();
+  if (!REDUCED) {
+    restartClass(v.img, 'pop');
+    if (window.SeaFX) SeaFX.burst(r, c, LEVEL.tiles[regionOf(r, c)], false);
+  }
+}
+
+function initSwipeCrack(gridEl) {
+  gridEl.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!canPlay()) return;
+    var btn = e.target && e.target.closest ? e.target.closest('.cell') : null;
+    if (!btn) return;
+    dragState = {
+      id: e.pointerId,
+      moved: false,
+      sr: +btn.getAttribute('data-r'),
+      sc: +btn.getAttribute('data-c')
+    };
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!dragState || e.pointerId !== dragState.id) return;
+    if (!canPlay()) { dragState = null; return; }
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    var btn = el && el.closest ? el.closest('.cell') : null;
+    if (!btn) return;
+    var r = +btn.getAttribute('data-r'), c = +btn.getAttribute('data-c');
+    if (!dragState.moved && (r !== dragState.sr || c !== dragState.sc)) {
+      dragState.moved = true;
+      lastTap = null;
+      crackClosedCell(dragState.sr, dragState.sc);
+    }
+    if (dragState.moved) {
+      crackClosedCell(r, c);
+    }
+  });
+  function endDrag(e) {
+    if (!dragState || e.pointerId !== dragState.id) return;
+    if (dragState.moved) {
+      suppressClickUntil = Date.now() + 260;
+      lastTap = null;
+    }
+    dragState = null;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+}
+
 function onCellClick(e) {
+  if (Date.now() < suppressClickUntil) return;
   var btn = e.target.closest ? e.target.closest('.cell') : null;
   if (!btn || !canPlay()) return;
   var r = +btn.getAttribute('data-r'), c = +btn.getAttribute('data-c');
@@ -1604,10 +1665,10 @@ function onCellClick(e) {
   var v = view.cells[r][c];
   if (v.busy) return;
   var st = S.cells[r][c];
-  if (st === 'mouse') { lastTap = null; return; }        /* açık fare: hiçbir şey */
+  if (st === 'mouse') { lastTap = null; return; }        /* açık Popeye: hiçbir şey */
   var now = Date.now();
   if (lastTap && lastTap.v === v && lastTap.s === S && now - lastTap.t <= DOUBLE_TAP_MS) {
-    /* çift dokunuş: kareyi aç */
+    /* çift dokunuş: kareyi aç (ikinci kırma) */
     S.cells[r][c] = lastTap.prev;
     lastTap = null;
     paintCell(r, c);
@@ -2312,7 +2373,7 @@ var SimAdProvider = {
     openOverlay(
       '<h2 id="ovTitle">' + t('ad') + '</h2>' +
       '<p>' + title + '</p>' +
-      '<div class="ad-bar" aria-hidden="true"><i></i></div>', false);
+      '<div class="rew-bar" aria-hidden="true"><i></i></div>', false);
     setTimeout(cb, AD_SIM_MS);
   },
   showRewarded: function (cb, failCb) { SimAdProvider.show(t('adReward'), cb); },
@@ -2579,8 +2640,8 @@ if (AdMobProvider) { try { AdMobProvider.start(); } catch (e) {} }
    ===================================================================== */
 function adButton(act, caption, placement) {
   Ads.offered(placement);
-  return '<button class="ad-btn" type="button" data-act="' + act + '" aria-label="' + caption + '">' +
-         '<img src="ik-reklam.webp" width="162" height="160" alt=""><span class="cap">' + caption + '</span></button>';
+  return '<button class="rew-btn" type="button" data-act="' + act + '" aria-label="' + caption + '">' +
+         '<img src="ik-reklam.webp" width="160" height="160" alt=""><span class="cap">' + caption + '</span></button>';
 }
 /* yuvarlak simge tuşu + altında yazı */
 function iconButton(act, src, w, caption, extra) {
@@ -2809,6 +2870,7 @@ function applyTexts() {
 applyTexts();
 buildRules();
 $('grid').addEventListener('click', onCellClick);
+initSwipeCrack($('grid'));
 $('grid').addEventListener('dblclick', function (e) { e.preventDefault(); });   /* çift dokunuş yakınlaştırmasın */
 $('btnHint').addEventListener('click', useHint);
 $('btnGlass').addEventListener('click', useGlass);
