@@ -1,9 +1,9 @@
 {
   "appId": "com.air.Mappyjump",
-  "appName": "Mappy",
+  "appName": "Popeye Doku",
   "webDir": "www",
-  "backgroundColor": "#f6f1f6",
+  "backgroundColor": "#0d74a3",
   "android": {
-    "backgroundColor": "#f6f1f6"
+    "backgroundColor": "#0d74a3"
   }
 }

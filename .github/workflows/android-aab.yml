@@ -31,7 +31,7 @@ jobs:
       - name: Web dosyalari (www)
         run: |
           mkdir -p www
-          cp index.html *.webp *.mp3 www/
+          cp index.html icon.png *.webp *.mp3 www/
 
       - name: Imza anahtari
         env:
@@ -55,7 +55,7 @@ jobs:
         run: |
           npm install
           npx cap add android
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#c9b6f2' --iconBackgroundColorDark '#c9b6f2' --splashBackgroundColor '#f6f1f6' --splashBackgroundColorDark '#f6f1f6'
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0d74a3' --iconBackgroundColorDark '#0d74a3' --splashBackgroundColor '#0d74a3' --splashBackgroundColorDark '#0d74a3'
           python3 android-ayar/ayarla.py
           npx cap sync android
 
