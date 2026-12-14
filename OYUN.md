@@ -82,7 +82,7 @@ Queens tarzı mantık bulmacası: her satır, sütun ve renkli bölgede 1 polis 
 - Önyükleme: oyun açıldıktan 1.2 sn sonra (`Celeb.preload()`). Dosyalar kökte.
 
 ## Android / AdMob (2026-11-18)
-- Uygulama: Capacitor 8 + `@capacitor-community/admob` (^8.3.0), paket `com.air.popeyedoku` (2026-12-14, eskiden Mappy'nin `com.air.Mappyjump`'ı). Android derleme dosyaları: package.json, capacitor.config.json, .github/workflows/android-aab.yml, android-ayar/ayarla.py. AAB, `.github/aab-istek.txt` değişince Actions'ta üretilir.
+- Uygulama: Capacitor 8 + `@capacitor-community/admob` (^8.3.0), paket `com.jawk.popeyedoku` (2026-12-14, eskiden Mappy'nin `com.air.Mappyjump`'ı). Android derleme dosyaları: package.json, capacitor.config.json, .github/workflows/android-aab.yml, android-ayar/ayarla.py. AAB, `.github/aab-istek.txt` değişince Actions'ta üretilir.
 - Simgeler (2026-12-14, "POPEYE DOKU" logolu): `assets/icon-only.png` + `icon.png` (1024, mavi zemin), uyarlanabilir simge `assets/icon-foreground.png` (logo güvenli alanda, %64) + `assets/icon-background.png`; Play simgesi `play-assets/icon-512x512.png` ve kökteki `icon.png`. Açılış ekranı `assets/splash*.png`.
 - Mağaza metinleri ve Play Console formları: `PLAY-CONSOLE.md` (11 dil).
 - Kimlikler (gerçek, Popeye Doku, 2026-12-14): uygulama `ca-app-pub-7983529419004158~8855414660` (`android-ayar/ayarla.py`) · banner `ca-app-pub-7983529419004158/6193078957` · geçiş `ca-app-pub-7983529419004158/1175546837` · ödüllü `ca-app-pub-7983529419004158/8244527225` · ödüllü geçiş `ca-app-pub-7983529419004158/7717738600` (henüz kullanılmıyor) (`index.html` > `ADMOB_IDS`).

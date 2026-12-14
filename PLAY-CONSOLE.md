@@ -3,7 +3,7 @@
 ## Uygulama bilgileri
 | Alan | Değer |
 |---|---|
-| Paket adı | `com.air.popeyedoku` (ilk AAB yüklenince değiştirilemez) |
+| Paket adı | `com.jawk.popeyedoku` (ilk AAB yüklenince değiştirilemez) |
 | Varsayılan dil | İngilizce (en-US) |
 | Uygulama mı oyun mu | Oyun |
 | Kategori | Bulmaca (Puzzle) |
