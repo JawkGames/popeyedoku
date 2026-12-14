@@ -25,7 +25,7 @@ yaz(man, s)
 strs = 'android/app/src/main/res/values/strings.xml'
 t = oku(strs)
 if 'admob_app_id' not in t:
-    t = t.replace('</resources>', '    <string name="admob_app_id">ca-app-pub-7983529419004158~5565061172</string>\n</resources>')
+    t = t.replace('</resources>', '    <string name="admob_app_id">ca-app-pub-7983529419004158~8855414660</string>\n</resources>')
 yaz(strs, t)
 
 stl = 'android/app/src/main/res/values/styles.xml'

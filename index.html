@@ -2393,10 +2393,11 @@ var SimAdProvider = {
    showRewarded(cb, failCb), showInterstitial(cb), showBanner(), hideBanner(), ready().
    Hiçbir reklam hatası oyunu durdurmaz: her çağrı try/catch + .catch.
    --------------------------------------------------------------------- */
-var ADMOB_IDS = {
-  banner: 'ca-app-pub-7983529419004158/1882667153',
-  interstitial: 'ca-app-pub-7983529419004158/9017221021',
-  rewarded: 'ca-app-pub-7983529419004158/1625816161'
+var ADMOB_IDS = {   /* Popeye Doku (AdMob uygulaması ca-app-pub-7983529419004158~8855414660) */
+  banner: 'ca-app-pub-7983529419004158/6193078957',
+  interstitial: 'ca-app-pub-7983529419004158/1175546837',
+  rewarded: 'ca-app-pub-7983529419004158/8244527225',
+  rewardedInterstitial: 'ca-app-pub-7983529419004158/7717738600'   /* şimdilik kullanılmıyor */
 };
 function makeAdMobProvider(cfg) {
   var A = null;
