@@ -44,7 +44,7 @@ jobs:
             echo "IMZA=gercek" >> $GITHUB_ENV
           else
             echo "::warning::KEYSTORE_BASE64 secret yok; gecici anahtar uretiliyor (Play'e yuklenemez)."
-            keytool -genkeypair -v -keystore mappy.keystore -alias gecici -keyalg RSA -keysize 2048 -validity 10000 -storepass gecici123 -keypass gecici123 -dname "CN=Mappy, O=JAWK, C=TR"
+            keytool -genkeypair -v -keystore mappy.keystore -alias gecici -keyalg RSA -keysize 2048 -validity 10000 -storepass gecici123 -keypass gecici123 -dname "CN=Popeye Doku, O=JAWK, C=TR"
             echo "KS_SIFRE=gecici123" >> $GITHUB_ENV
             echo "KS_TAKMA=gecici" >> $GITHUB_ENV
             echo "IMZA=gecici" >> $GITHUB_ENV
@@ -69,5 +69,5 @@ jobs:
 
       - uses: actions/upload-artifact@v5
         with:
-          name: mappy-aab-${{ env.SURUM_AD }}-${{ env.IMZA }}
+          name: popeye-doku-aab-${{ env.SURUM_AD }}-${{ env.IMZA }}
           path: android/app/build/outputs/bundle/release/app-release.aab

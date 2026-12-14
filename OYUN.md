@@ -82,7 +82,10 @@ Queens tarzı mantık bulmacası: her satır, sütun ve renkli bölgede 1 polis 
 - Önyükleme: oyun açıldıktan 1.2 sn sonra (`Celeb.preload()`). Dosyalar kökte.
 
 ## Android / AdMob (2026-11-18)
-- Uygulama: Capacitor 8 + `@capacitor-community/admob` (^8.3.0), paket `com.air.Mappyjump`. Android derleme dosyaları (package.json, capacitor.config.json, .github/workflows, android-ayar/) MappyBlast'tan kopya; `assets/` (simge/açılış) yok — eskisinde Jump yazıyordu, yenisi gerekli. Paket adı ve AdMob kimlikleri hâlâ MappyBlast'ınki, AAB'den önce değişmeli; AdMob uygulama kimliği manifestte.
+- Uygulama: Capacitor 8 + `@capacitor-community/admob` (^8.3.0), paket `com.air.popeyedoku` (2026-12-14, eskiden Mappy'nin `com.air.Mappyjump`'ı). Android derleme dosyaları: package.json, capacitor.config.json, .github/workflows/android-aab.yml, android-ayar/ayarla.py. AAB, `.github/aab-istek.txt` değişince Actions'ta üretilir.
+- Simgeler (2026-12-14, "POPEYE DOKU" logolu): `assets/icon-only.png` + `icon.png` (1024, mavi zemin), uyarlanabilir simge `assets/icon-foreground.png` (logo güvenli alanda, %64) + `assets/icon-background.png`; Play simgesi `play-assets/icon-512x512.png` ve kökteki `icon.png`. Açılış ekranı `assets/splash*.png`.
+- Mağaza metinleri ve Play Console formları: `PLAY-CONSOLE.md` (11 dil).
+- ⚠ AdMob kimlikleri hâlâ MappyBlast'ınki: Popeye Doku için AdMob'da yeni uygulama + 3 reklam birimi açılıp `index.html` > `ADMOB_IDS` ve `android-ayar/ayarla.py` > `admob_app_id` değiştirilmeli.
 - Kimlikler (gerçek): uygulama `ca-app-pub-7983529419004158~5565061172` · banner `ca-app-pub-7983529419004158/1882667153` · geçiş `ca-app-pub-7983529419004158/9017221021` · ödüllü `ca-app-pub-7983529419004158/1625816161` (sayfalarda `ADMOB_IDS`).
 - Algılama: sayfanın `<head>`'indeki küçük betik `window.Capacitor.isNativePlatform()` doğruysa `<html class="native">` ekler; JS'te `IS_NATIVE`. Eklenti `window.Capacitor.Plugins.AdMob` (yoksa `Capacitor.registerPlugin('AdMob')`).
 - `html.native`: tam ekran tuşu gizli (`#fs`), tıklama kodu tam ekran istemez; uygulama yerelde immersive. Benzetici gri şeritler gizli. Tarayıcıda her şey eskisi gibi (tam ekran tuşu + `SimAdProvider`).
