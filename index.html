@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mappy Puzzle</title>
+<title>Popeye Doku</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d74a3' stroke='%23e3b25a' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%E2%9A%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,11 +14,10 @@
 </script>
 <style>
 :root{
-  /* Yerleşim: dikey telefon sahnesi. Üstte göstergeler, ortada kalın tepsi içinde
-     resim kareler, altta iki resimli yardım tuşu. Sade açık zemin, tek güçlü şey tablo. */
-  --page:linear-gradient(180deg,#faf6f8 0%,#f1e9f0 100%);
-  --ink:#3a2a5e;
-  --ink-dim:#6f6089;
+  /* Yerleşim: dikey telefon sahnesi — Popeye güneşli denizcilik teması. */
+  --page:radial-gradient(circle at 50% 12%, #fff9e8 0%, #dff2fc 42%, #b5def2 100%);
+  --ink:#2f1e12;
+  --ink-dim:#6f5743;
   /* Baloo 2 = Latin + Devanagari; diğer yazılar için dil seçilince yüklenen aile + sistem yedekleri (kutu görünmesin) */
   --font:"Baloo 2","Nunito","Baloo Bhaijaan 2","Baloo Da 2","Noto Sans SC","Arial Rounded MT Bold",system-ui,"Noto Sans","Noto Sans Devanagari","Noto Sans Bengali","Noto Naskh Arabic","Noto Nastaliq Urdu","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   color-scheme:light;
@@ -31,7 +31,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
-  background:#faf6f8;background:var(--page) fixed;
+  background:#dff2fc;background:var(--page) fixed;
   color:var(--ink);
   font-family:var(--font);
   line-height:1;
@@ -40,12 +40,21 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:calc(3*var(--u)) solid #5c35aa;outline-offset:calc(3*var(--u))}
+button:focus-visible{outline:calc(3*var(--u)) solid #d48a1f;outline-offset:calc(3*var(--u))}
 button:disabled{cursor:default}
 img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 
-/* ---------- Arka plan: düz, açık ---------- */
-.sky{position:fixed;inset:0;overflow:hidden;z-index:0;background:var(--page)}
+/* ---------- Arka plan: güneşli deniz esintisi + hafif okyanus dalga dokusu ---------- */
+.sky{
+  position:fixed;inset:0;overflow:hidden;z-index:0;background:var(--page);
+}
+.sky::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(ellipse 65% 35% at 50% 0%, rgba(255,248,214,.75) 0%, rgba(255,248,214,0) 70%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.16) 0 18px, rgba(255,255,255,0) 18px 64px);
+  pointer-events:none;
+}
 
 /* ---------- Sahne ---------- */
 .stage{
@@ -75,6 +84,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .ui-btn{
   border:0;padding:0;margin:0;background:none;line-height:0;border-radius:50%;
   transition:transform .1s,opacity .2s;
+  filter:drop-shadow(0 calc(2*var(--u)) calc(3*var(--u)) rgba(26,48,74,.24));
 }
 .ui-btn img{display:block;height:calc(50*var(--u));width:auto}
 .ui-btn:active:not(:disabled){transform:scale(.92)}
@@ -85,44 +95,56 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .plaque{
   position:relative;width:calc(180*var(--u));width:min(calc(180*var(--u)),100%);aspect-ratio:557/181;
   background:url(ui-baslik.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 calc(3*var(--u)) calc(5*var(--u)) rgba(36,24,10,.22));
   container-type:inline-size;
 }
 /* krem iç alan: plakanın ortası */
 .level-line{
-  position:absolute;left:0;right:0;top:6%;bottom:10%;
-  display:flex;align-items:center;justify-content:center;gap:calc(7*var(--u));gap:3.9cqw;
+  position:absolute;left:13%;right:13%;top:12%;bottom:14%;
+  display:flex;align-items:center;justify-content:center;gap:calc(6*var(--u));gap:3.5cqw;
 }
 .level-k{
-  font-size:calc(14*var(--u));font-size:9.4cqw;font-weight:800;letter-spacing:.1em;color:#8a4b3c;padding-top:1.7cqw;
+  font-size:calc(14*var(--u));font-size:9.2cqw;font-weight:800;letter-spacing:.08em;color:#5c3012;padding-top:1.5cqw;
+  text-shadow:0 1px 0 rgba(255,248,230,.8);
 }
 .level-n img{height:calc(26*var(--u));height:17cqw}
 /* plakanın altında canlar (çerçevesiz kalpler) */
 .hearts{display:flex;gap:calc(3*var(--u));line-height:0;transition:filter .4s,opacity .4s}
-.hearts img{display:block;height:calc(22*var(--u));width:auto}
+.hearts img{display:block;height:calc(22*var(--u));width:auto;filter:drop-shadow(0 calc(1.5*var(--u)) calc(2*var(--u)) rgba(36,24,10,.22))}
 .hearts.out{filter:grayscale(1);opacity:.55}
-/* sayı paneli (ui-sayac): mor hap, altın kenar */
+/* sayı paneli (ui-sayac): lacivert-pirinç denizci hapı */
 .panel{
   display:flex;align-items:center;justify-content:center;gap:calc(5*var(--u));
   background:url(ui-sayac.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 calc(2*var(--u)) calc(4*var(--u)) rgba(26,48,74,.22));
 }
-.coins{height:calc(38*var(--u));min-width:calc(72*var(--u));padding:0 calc(10*var(--u)) 0 calc(7*var(--u))}
-.coins .ico{height:calc(26*var(--u));width:auto;display:block;flex:none}
+.coins{height:calc(38*var(--u));min-width:calc(82*var(--u));padding:0 calc(12*var(--u)) 0 calc(8*var(--u))}
+.coins .ico{height:calc(25*var(--u));width:auto;display:block;flex:none}
 .coins .dg img{height:calc(18*var(--u))}
 
 
-/* ---------- Kural şeridi: 3 küçük kart (mini 3x3 resim + yazı) ---------- */
+/* ---------- Kural şeridi: 3 küçük parşömen kart (mini 3x3 resim + yazı) ---------- */
 .rules-slot{position:relative}
 .rules{
-  display:flex;gap:calc(6*var(--u));padding:calc(6*var(--u));border-radius:calc(16*var(--u));background:#fff;
-  box-shadow:0 calc(3*var(--u)) 0 #e2d8ec,0 calc(6*var(--u)) calc(14*var(--u)) rgba(58,42,94,.10);
+  display:flex;gap:calc(6*var(--u));padding:calc(6*var(--u));border-radius:calc(16*var(--u));
+  background:linear-gradient(180deg,#fffbf0 0%,#f6ead2 100%);
+  border:calc(2*var(--u)) solid #c69249;
+  box-shadow:0 calc(3*var(--u)) 0 #8f6025,0 calc(6*var(--u)) calc(14*var(--u)) rgba(30,52,78,.16);
 }
-.rule{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:calc(5*var(--u));padding:calc(4*var(--u)) calc(4*var(--u)) calc(4*var(--u)) calc(5*var(--u));border-radius:calc(11*var(--u));background:#f7f2f9}
-.mini3{flex:none;display:grid;grid-template-columns:repeat(3,calc(12*var(--u)));gap:calc(1*var(--u));line-height:0}
+.rule{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;gap:calc(5*var(--u));
+  padding:calc(4*var(--u)) calc(4*var(--u)) calc(4*var(--u)) calc(5*var(--u));
+  border-radius:calc(10*var(--u));
+  background:rgba(255,252,244,.82);
+  border:1px solid rgba(198,146,73,.35);
+}
+.mini3{flex:none;display:grid;grid-template-columns:repeat(3,calc(12*var(--u)));gap:calc(1*var(--u));line-height:0;
+  padding:calc(1.5*var(--u));border-radius:calc(4*var(--u));background:#0f7aa8}
 .mini3 > span{position:relative;display:block;width:calc(12*var(--u));height:calc(12*var(--u))}
 .mini3 img{display:block;width:calc(12*var(--u));height:calc(12*var(--u))}
-.mini3 .rm{position:absolute;left:50%;top:50%;width:88%;aspect-ratio:1;transform:translate(-50%,-55%);
-  background:url(fare-idle.webp) 0 0/800% 200% no-repeat}
-.rule p{margin:0;min-width:0;font-size:calc(12*var(--u));font-weight:700;line-height:1.1;color:var(--ink)}
+.mini3 .rm{position:absolute;left:50%;top:50%;width:96%;aspect-ratio:1;transform:translate(-50%,-52%);
+  background:url(fare-idle.webp) 0 0/400% 200% no-repeat}
+.rule p{margin:0;min-width:0;font-size:calc(11.5*var(--u));font-weight:800;line-height:1.1;color:var(--ink)}
 
 /* ---------- Oyun alanı: bölge sekmesi + tablo + yardım tuşları; kalan yüksekliği doldurur ---------- */
 .play{
@@ -131,137 +153,164 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   container-type:size;
 }
 
-/* ---------- Tablo ---------- */
-/* genişlik: 100cqh - yardım çubuğu (76 + 14) = sekme + tablo; sekme ≈ tablo × (47.7/n + 1.4)% */
+/* ---------- Tablo: Ahşap gemi güvertesi çerçevesi + altta akan canlı deniz ---------- */
 .board-wrap{
   width:calc(366*var(--u));
   width:max(calc(200*var(--u)),min(100cqw,(100cqh - calc(92*var(--u))) / (1.018 + .477 / var(--n,6))));
   container-type:inline-size;
 }
-/* bölge sekmesi: çerçevenin üst kenarına yapışık, her bölgeye bir mini kare */
+/* bölge sekmesi: güverte küpeştesi (ahşap & pirinç) */
 .reg-tab{
   font-size:calc(3.4*var(--u));font-size:1cqw;
   position:relative;z-index:2;display:flex;justify-content:center;gap:.8em;
-  width:max-content;max-width:100%;margin:0 auto -1.3em;
-  padding:.9em 1.6em 1.8em;border-radius:3.2em 3.2em 0 0;
-  background:linear-gradient(180deg,#f3f0fa 0%,#e9e5f4 100%);
-  box-shadow:inset 0 .5em .3em rgba(255,255,255,.9);
+  width:max-content;max-width:100%;margin:0 auto -1.4em;
+  padding:.9em 1.7em 1.9em;border-radius:3.2em 3.2em 0 0;
+  background:linear-gradient(180deg,#b77b3d 0%,#8d5622 55%,#6d3e15 100%);
+  border:.38em solid #e3b25a;border-bottom:0;
+  box-shadow:
+    inset 0 .45em .35em rgba(255,232,178,.55),
+    0 -.4em 1.2em rgba(20,45,70,.2);
 }
-.reg-mini{position:relative;flex:none;width:calc(47.7em / var(--n,6));aspect-ratio:1}   /* = kare / 2 */
-.reg-mini img{display:block;width:100%;height:100%}
+.reg-mini{position:relative;flex:none;width:calc(47.7em / var(--n,6));aspect-ratio:1;border-radius:18%;overflow:visible}
+.reg-mini img{display:block;width:100%;height:100%;filter:drop-shadow(0 .15em .2em rgba(0,0,0,.35))}
 .reg-mini .mpet{
-  position:absolute;left:50%;top:50%;width:87.8%;aspect-ratio:1;
+  position:absolute;left:50%;top:50%;width:94%;aspect-ratio:1;
   transform:translate(-50%,calc(-50% - calc(1*var(--u))));background-repeat:no-repeat;
-  filter:drop-shadow(0 .25em .3em rgba(0,0,0,.35));
+  filter:drop-shadow(0 .25em .35em rgba(0,0,0,.45));
 }
+/* ahşap gemi tepsisi + pirinç kenar */
 .tray{
   font-size:calc(3.4*var(--u));font-size:1cqw;           /* 1em = tablo genişliğinin %1'i */
   position:relative;
-  padding:1.3em;border-radius:9em;
-  /* farenin halkasıyla aynı: açık lila-gri, yumuşak parlak */
-  background:linear-gradient(165deg,#f1eef9 0%,#dedaef 25%,#c9c5da 60%,#b5b0c8 85%,#d4d0e3 100%);
+  padding:1.6em;border-radius:8.6em;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,220,160,.06) 0 1.4em, rgba(35,16,4,.07) 1.4em 2.8em),
+    linear-gradient(165deg,#b97c3e 0%,#955c27 28%,#774418 65%,#5e320f 90%,#8a5220 100%);
+  border:.45em solid #e3b25a;
   box-shadow:
-    inset 0 .5em .3em rgba(255,255,255,.9),
-    inset 0 -.6em .9em rgba(90,80,120,.3),
-    0 1.4em 0 #a39db8,
-    0 4.5em 6em rgba(80,70,110,.25);
+    inset 0 .55em .45em rgba(255,235,186,.5),
+    inset 0 -.7em 1em rgba(38,16,4,.55),
+    0 1.5em 0 #4a260a,
+    0 4.5em 6.5em rgba(15,48,78,.36);
 }
-/* iç zemin: farenin deliğinde farenin arkasındaki açık ton (~#3f3640), biraz daha aydınlık */
+/* iç zemin: canlı akan deniz (canvas) + güverte alt gölgesi */
 .well{
-  position:relative;z-index:1;border-radius:7.6em;
-  padding:1em;
-  background:#433a48;
-  background:radial-gradient(farthest-corner at 50% 50%, #4a4152 0%, #3b3341 100%);
+  position:relative;z-index:1;border-radius:7em;
+  padding:1em;overflow:hidden;
+  background:radial-gradient(farthest-corner at 50% 45%, #19a6ca 0%, #0d74a3 60%, #074c73 100%);
   box-shadow:
-    inset 0 1.2em 1.6em rgba(0,0,0,.38),
-    inset 0 -.3em .4em rgba(255,255,255,.07);
+    inset 0 1.4em 2em rgba(2,24,42,.62),
+    inset 0 -.4em .7em rgba(155,240,255,.18);
 }
-.grid{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr)}
+/* akan deniz ve tahta/su parçacık katmanları */
+.sea-bg{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  pointer-events:none;z-index:0;
+}
+.fx-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  pointer-events:none;z-index:8;
+}
+.grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--n),1fr)}
 
-/* hücre = gerçek tuş; içinde bölge rengindeki resim kare */
+/* hücre = gerçek tuş; içinde ahşap güverte karesi (tıklanınca kırılıp alttaki denizi gösterir) */
 .cell{
   position:relative;display:block;width:100%;aspect-ratio:1;
-  margin:0;padding:0;border:0;background:none;border-radius:22%;
+  margin:0;padding:0;border:0;background:none;border-radius:18%;
 }
-.cell:focus-visible{outline:.7em solid #fff4c2;outline-offset:-.5em}
-.cell.lift{z-index:3}
+.cell:focus-visible{outline:.7em solid #ffe48a;outline-offset:-.5em}
+.cell.lift{z-index:4}
 .tile{
   position:absolute;left:1.5%;top:1.5%;width:97%;height:97%;display:block;
-  pointer-events:none;transition:filter .5s ease;
+  pointer-events:none;transition:filter .5s ease, transform .12s ease;
+  filter:drop-shadow(0 .22em .28em rgba(4,28,48,.48));
 }
-.tile.bad{filter:grayscale(1);transition:none}
-.tile.pop{animation:pop .22s ease-out}
+.tile.bad{filter:grayscale(1) brightness(.85);transition:none}
+.tile.pop{animation:plankCrack .26s cubic-bezier(.22,1.25,.36,1)}
 .tile.shake{animation:shake .35s linear}
-@keyframes pop{0%{transform:scale(.84)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes plankCrack{
+  0%{transform:scale(.84) rotate(-2deg)}
+  45%{transform:scale(1.06) rotate(1.5deg)}
+  100%{transform:scale(1) rotate(0)}
+}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7%)}40%{transform:translateX(6%)}60%{transform:translateX(-4%)}80%{transform:translateX(2%)}}
 
-/* ipucu ile işaretlenen kare: kısa sarı parıltı */
+/* ipucu ile işaretlenen kare: sıcak altın deniz feneri parıltısı */
 .cell.glow::after{
-  content:"";position:absolute;inset:1%;border-radius:24%;pointer-events:none;
-  border:.5em solid #fff4c2;
-  box-shadow:0 0 2.2em .5em rgba(255,206,90,.95), inset 0 0 1.4em rgba(255,236,170,.85);
+  content:"";position:absolute;inset:1%;border-radius:20%;pointer-events:none;
+  border:.55em solid #fff2a8;
+  box-shadow:0 0 2.4em .6em rgba(255,204,64,.95), inset 0 0 1.4em rgba(255,240,170,.9);
   animation:glow .6s ease-in-out 2 both;
 }
 @keyframes glow{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 
-/* fare: halka çapı = kare genişliği; sprite kutusu resim karenin %87.8'i (97 × .878), ortalı */
+/* Popeye: kırık güverte deliğinden bize doğru 3D olarak çıkar ve bakar */
 .pet{
-  position:absolute;left:50%;top:50%;width:85.2%;aspect-ratio:1;
-  transform:translate(-50%,calc(-50% - calc(2*var(--u))));pointer-events:none;   /* halka merkezi, 2 px yukarı */
+  position:absolute;left:50%;top:50%;width:96%;aspect-ratio:1;
+  transform:translate(-50%,calc(-50% - calc(2*var(--u))));pointer-events:none;
   background-repeat:no-repeat;
-  filter:drop-shadow(0 .5em .6em rgba(0,0,0,.45));
+  filter:drop-shadow(0 .55em .75em rgba(3,24,44,.58));
+  animation:popeyePop .42s cubic-bezier(.18,1.35,.32,1) both;
+}
+@keyframes popeyePop{
+  0%{transform:translate(-50%,-38%) scale(.62);opacity:.2}
+  65%{transform:translate(-50%,calc(-54% - calc(2*var(--u)))) scale(1.07);opacity:1}
+  100%{transform:translate(-50%,calc(-50% - calc(2*var(--u)))) scale(1);opacity:1}
 }
 
-/* ---------- Alt tuşlar: ampul (ipucu) + büyüteç ---------- */
+/* ---------- Alt tuşlar: ampul (ipucu) + büyüteç (dürbün) + geç ---------- */
 .tools{display:flex;justify-content:center;align-items:flex-end;gap:calc(144*var(--u));
-  /* ~2 tuş genişliği; dar çerçevede sağ alttaki tam ekran tuşuna yer bırakır */
   gap:max(calc(16*var(--u)),min(calc(72*var(--u)),(var(--bw,100vw) - calc(320*var(--u))) / 2));margin-top:calc(14*var(--u));flex:none}
 .img-btn{
   position:relative;border:0;padding:0;margin:0;background:none;line-height:0;border-radius:50%;
   transition:transform .1s,opacity .2s,filter .2s;
+  filter:drop-shadow(0 calc(4*var(--u)) calc(6*var(--u)) rgba(18,46,72,.30));
 }
 .img-btn > img{display:block;width:calc(72*var(--u));height:calc(72*var(--u))}
-.img-btn:active:not(:disabled){transform:translateY(calc(2*var(--u))) scale(.97)}
+.img-btn:active:not(:disabled){transform:translateY(calc(2*var(--u))) scale(.95)}
 .img-btn:disabled{opacity:.55;filter:grayscale(.35)}
 .img-btn > .ad-mark{position:absolute;right:calc(-4*var(--u));top:calc(-4*var(--u));width:calc(30*var(--u));height:calc(30*var(--u));pointer-events:none;
-  filter:drop-shadow(0 calc(1*var(--u)) calc(2*var(--u)) rgba(30,20,60,.3))}
+  filter:drop-shadow(0 calc(1*var(--u)) calc(2*var(--u)) rgba(20,30,50,.35))}
 .img-btn > .badge{
   position:absolute;top:calc(-4*var(--u));right:calc(-4*var(--u));left:auto;bottom:auto;
   width:calc(28*var(--u));height:calc(28*var(--u));min-width:0;max-width:none;padding:0;margin:0;
   display:flex;align-items:center;justify-content:center;line-height:0;overflow:visible;
   background:url(ui-rozet.webp) center/100% 100% no-repeat;
 }
-.img-btn > .badge .dg{display:inline-flex;height:calc(18*var(--u))}
-.img-btn > .badge .dg img{display:block;width:auto;height:calc(18*var(--u));max-width:none}
+.img-btn > .badge .dg{display:inline-flex;height:calc(17*var(--u))}
+.img-btn > .badge .dg img{display:block;width:auto;height:calc(17*var(--u));max-width:none}
 .img-btn > .badge.plus{background:none}
 .img-btn > .badge.plus img{display:block;width:calc(28*var(--u));height:calc(28*var(--u))}
 
 /* ---------- Alt reklam bandı (60 px, ileride banner) + sağ alt tam ekran ---------- */
 .ad-band{height:calc(60*var(--u));margin:0;display:flex;align-items:center;justify-content:center}
 .sim-banner{width:var(--bw,100%);max-width:100%;height:calc(50*var(--u));display:flex;align-items:center;justify-content:center;
-  background:#e4e1e8;color:#8a8494;font-size:calc(12*var(--u));font-weight:700;letter-spacing:.06em}
+  background:rgba(255,251,240,.65);color:#6f5743;border-radius:calc(10*var(--u));
+  border:1px solid rgba(198,146,73,.35);font-size:calc(12*var(--u));font-weight:700;letter-spacing:.06em}
 .fs-btn{position:absolute;right:calc((100% - var(--bw,100%)) / 2 + calc(8*var(--u)));bottom:calc(66*var(--u));z-index:3}
 .fs-btn img{display:block;height:calc(44*var(--u));width:auto}
 
 /* ---------- Kaplama kartları (kazandın / can bitti / reklam / duraklat) ---------- */
 .overlay{
   position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:calc(20*var(--u));
-  background:rgba(58,42,94,.38);
+  background:rgba(12,38,64,.52);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
 }
 .overlay[hidden]{display:none}
 .card{
   --cw:min(88vw,calc(360*var(--u)));
   position:relative;width:var(--cw);aspect-ratio:645/375;
-  /* içerik krem alanda */
-  padding:calc(var(--cw) * .1) 9% calc(var(--cw) * .08);
+  /* içerik parşömen alanda */
+  padding:calc(var(--cw) * .11) 10% calc(var(--cw) * .09);
   text-align:center;color:var(--ink);
   background:url(ui-kart.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 calc(10*var(--u)) calc(24*var(--u)) rgba(10,30,52,.42));
   animation:cardIn .22s ease-out;
 }
 @keyframes cardIn{from{transform:translateY(calc(12*var(--u))) scale(.96);opacity:0}to{transform:none;opacity:1}}
-.card h2{margin:0 0 calc(8*var(--u));font-size:calc(28*var(--u));font-size:min(calc(28*var(--u)),7.4vw);white-space:nowrap;font-weight:800;line-height:1.1;color:#3a1d7a}
-.card p{margin:0 0 calc(12*var(--u));font-size:calc(18*var(--u));font-weight:600;line-height:1.3;color:var(--ink)}
-.card p b{color:#3a1d7a;font-weight:800}
+.card h2{margin:0 0 calc(8*var(--u));font-size:calc(28*var(--u));font-size:min(calc(28*var(--u)),7.4vw);white-space:nowrap;font-weight:800;line-height:1.1;color:#5c2d0e}
+.card p{margin:0 0 calc(12*var(--u));font-size:calc(18*var(--u));font-weight:700;line-height:1.3;color:var(--ink)}
+.card p b{color:#0e648a;font-weight:800}
 .card .acts{display:flex;flex-direction:column;align-items:center;gap:calc(10*var(--u))}
 /* yan yana iki tuş: solda Tekrar oyna, sağda Sonraki bölüm */
 .card .acts.pair{flex-direction:row;justify-content:center;gap:calc(8*var(--u))}
@@ -282,41 +331,39 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .card.menu{
   aspect-ratio:auto;min-height:calc(var(--cw) * 375 / 645);
   display:block;
-  padding:calc(var(--cw) * .1) 8% calc(var(--cw) * .09);
+  padding:calc(var(--cw) * .17) 11% calc(var(--cw) * .16);
 }
-.card.menu h2{margin:0 0 calc(12*var(--u));text-align:center}
-/* her yerde aynı çalışsın diye: liste ortada sabit genişlikte blok, tuşun içi ayrı span'da flex */
+.card.menu h2{margin:0 0 calc(10*var(--u));text-align:center}
 .row-list{display:block;width:calc(216*var(--u));max-width:100%;margin:0 auto}
 .row-btn{
-  display:block;width:100%;min-height:calc(56*var(--u));margin:0 0 calc(12*var(--u));
+  display:block;width:100%;min-height:calc(52*var(--u));margin:0 0 calc(10*var(--u));
   border:0;padding:0;background:none;border-radius:calc(28*var(--u));text-align:left;
 }
 .row-btn:last-child{margin-bottom:0}
 .rb-in{display:flex;align-items:center;width:100%}
 .row-btn img{display:block;flex:0 0 calc(56*var(--u));width:calc(56*var(--u));height:calc(56*var(--u));border-radius:50%;margin-right:calc(12*var(--u));margin-inline-end:calc(12*var(--u));margin-inline-start:0;transition:transform .1s}
 .card[dir=rtl] .row-btn{text-align:right}
-/* harf aralığı bitişik / hece yazılarını bozar */
 html:lang(ar) *,html:lang(ur) *,html:lang(hi) *,html:lang(bn) *,html:lang(zh-Hans) *{letter-spacing:0 !important}
 .row-btn .cap{flex:1 1 auto;min-width:0;font-size:calc(20*var(--u));font-weight:800;line-height:1.1;color:var(--ink);white-space:nowrap}
 .row-btn .st{flex:0 0 auto;margin-left:calc(8*var(--u));font-size:calc(14*var(--u));font-weight:700;line-height:1;color:var(--ink-dim);white-space:nowrap}
 .row-btn:active img{transform:scale(.92)}
-/* ---------- Kazanma / kaybetme karakteri: kartın üstünde, üst kenarına biraz basarak durur ---------- */
-.card.has-celeb{--celh:calc(168*var(--u));--celov:calc(26*var(--u));margin-top:calc(var(--celh) - var(--celov))}
+/* ---------- Kazanma / kaybetme karakteri: kartın üstünde duran animasyonlu Popeye ---------- */
+.card.has-celeb{--celh:calc(168*var(--u));--celov:calc(24*var(--u));margin-top:calc(var(--celh) - var(--celov))}
 .celeb{position:absolute;left:50%;bottom:calc(100% - var(--celov));z-index:3;height:var(--celh);width:calc(var(--celh) * 1.5);
   transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
-.celeb-halo{position:absolute;left:50%;top:54%;width:calc(var(--celh) * 1.45);height:calc(var(--celh) * 1.12);transform:translate(-50%,-50%);
+.celeb-halo{position:absolute;left:50%;top:54%;width:calc(var(--celh) * 1.48);height:calc(var(--celh) * 1.15);transform:translate(-50%,-50%);
   border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,252,238,.92) 0,rgba(255,240,250,.62) 45%,rgba(236,226,255,.28) 72%,rgba(255,255,255,0) 100%);
+  background:radial-gradient(closest-side,rgba(255,248,205,.92) 0,rgba(255,232,160,.58) 45%,rgba(142,226,255,.26) 72%,rgba(255,255,255,0) 100%);
   -webkit-backdrop-filter:blur(calc(7*var(--u)));backdrop-filter:blur(calc(7*var(--u)));
   -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
 .celeb-sp{position:relative;display:block;height:100%;width:auto;background-repeat:no-repeat;
-  filter:drop-shadow(0 calc(3*var(--u)) calc(4*var(--u)) rgba(58,42,94,.25))}
-.card.has-celeb{padding-top:calc(var(--cw) * .1 + 12*var(--u));padding-bottom:calc(var(--cw) * .08 + 8*var(--u))}
+  filter:drop-shadow(0 calc(4*var(--u)) calc(6*var(--u)) rgba(20,38,60,.34))}
+.card.has-celeb{padding-top:calc(var(--cw) * .11 + 12*var(--u));padding-bottom:calc(var(--cw) * .09 + 8*var(--u))}
 /* kazandın kartı: kupa */
 .win-cup{display:block;height:calc(54*var(--u));width:auto;margin:0 auto calc(4*var(--u))}
 /* yerleşik reklam kartı (SDK yokken) */
-.ad-bar{width:80%;height:calc(12*var(--u));margin:calc(10*var(--u)) auto calc(2*var(--u));border-radius:calc(6*var(--u));background:#e6d9f3;overflow:hidden}
-.ad-bar i{display:block;width:100%;height:100%;border-radius:calc(6*var(--u));background:#7a4fc8;transform-origin:left center;animation:adBar 2s linear both}
+.ad-bar{width:80%;height:calc(12*var(--u));margin:calc(10*var(--u)) auto calc(2*var(--u));border-radius:calc(6*var(--u));background:#e7d7bd;overflow:hidden}
+.ad-bar i{display:block;width:100%;height:100%;border-radius:calc(6*var(--u));background:linear-gradient(90deg,#1894b8,#27c2d6);transform-origin:left center;animation:adBar 2s linear both}
 @keyframes adBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .card:focus{outline:none}
 .main-btn,.txt-btn{
@@ -325,8 +372,8 @@ html:lang(ar) *,html:lang(ur) *,html:lang(hi) *,html:lang(bn) *,html:lang(zh-Han
   background:center/100% 100% no-repeat;
   transition:transform .1s;
 }
-.main-btn{color:#4a2500;background-image:url(ui-btn-altin.webp)}
-.txt-btn{color:#3a1d7a;font-size:calc(19*var(--u));background-image:url(ui-btn-mor.webp)}
+.main-btn{color:#4a2500;text-shadow:0 1px 0 rgba(255,244,196,.75);background-image:url(ui-btn-altin.webp)}
+.txt-btn{color:#fffdf6;text-shadow:0 1.5px 2px rgba(8,46,64,.65);font-size:calc(19*var(--u));background-image:url(ui-btn-mor.webp)}
 .main-btn:active,.txt-btn:active{transform:scale(.95)}
 /* kazandın kartı: parıltılar */
 .sparkle{position:absolute;width:auto;pointer-events:none;animation:twinkle 1.6s ease-in-out infinite}
@@ -340,8 +387,8 @@ html:lang(ar) *,html:lang(ur) *,html:lang(hi) *,html:lang(bn) *,html:lang(zh-Han
   position:absolute;left:50%;top:calc(-7*var(--u));transform:translateX(-50%);z-index:2;
   padding:calc(3*var(--u)) calc(9*var(--u)) calc(1*var(--u));border-radius:calc(9*var(--u));white-space:nowrap;
   font-size:calc(11*var(--u));font-weight:800;letter-spacing:.08em;color:#fff;
-  background:linear-gradient(180deg,#f0566a,#b8213a);
-  box-shadow:0 calc(2*var(--u)) 0 #6e1022,0 0 0 calc(2*var(--u)) #ffd36b;
+  background:linear-gradient(180deg,#e64b3c,#a81d18);
+  box-shadow:0 calc(2*var(--u)) 0 #5c0d0a,0 0 0 calc(2*var(--u)) #f7c95c;
 }
 .boss[hidden]{display:none}
 
@@ -353,22 +400,25 @@ html:lang(ar) *,html:lang(ur) *,html:lang(hi) *,html:lang(bn) *,html:lang(zh-Han
 .tut-box{
   position:absolute;left:0;right:0;top:0;min-height:100%;box-sizing:border-box;z-index:5;
   display:flex;align-items:center;justify-content:center;
-  padding:calc(10*var(--u)) calc(14*var(--u)) calc(8*var(--u));border-radius:calc(18*var(--u));background:#fff;
-  box-shadow:0 calc(4*var(--u)) 0 #d9cde6,0 calc(10*var(--u)) calc(24*var(--u)) rgba(58,42,94,.22);
+  padding:calc(10*var(--u)) calc(14*var(--u)) calc(8*var(--u));border-radius:calc(18*var(--u));
+  background:linear-gradient(180deg,#fffbf0 0%,#f6ead2 100%);
+  border:calc(2*var(--u)) solid #c69249;
+  box-shadow:0 calc(4*var(--u)) 0 #8f6025,0 calc(10*var(--u)) calc(24*var(--u)) rgba(20,45,70,.24);
   text-align:center;animation:cardIn .22s ease-out;
 }
 .tut-box[hidden]{display:none}
 .tut-box p{margin:0;font-size:calc(16*var(--u));font-weight:700;line-height:1.25;color:var(--ink)}
 .tut-skip{
   position:absolute;top:calc(-12*var(--u));right:calc(-6*var(--u));height:calc(30*var(--u));padding:calc(2*var(--u)) calc(14*var(--u)) 0;border:0;border-radius:calc(15*var(--u));
-  font-size:calc(15*var(--u));font-weight:800;color:#fff;background:#6a43b8;box-shadow:0 calc(2*var(--u)) 0 #3a1d7a;
+  font-size:calc(15*var(--u));font-weight:800;color:#fff;background:linear-gradient(180deg,#1a9bc0,#0e6b8d);
+  border:calc(1.5*var(--u)) solid #f5cb69;box-shadow:0 calc(2*var(--u)) 0 #07435c;
 }
 .tut-skip[hidden]{display:none}
 .tut-hand{
   position:absolute;z-index:6;pointer-events:none;
   width:calc(100% / var(--n) * .42);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 38% 32%,#fff 0 55%,#efe8f7 100%);
-  border:.7em solid rgba(106,67,184,.9);
+  background:radial-gradient(circle at 38% 32%,#fffdf4 0 55%,#f5d78c 100%);
+  border:.7em solid rgba(204,126,24,.95);
   box-shadow:0 1em 1.6em rgba(0,0,0,.45);
   transform:translate(-50%,-50%);
   animation:handBob .9s ease-in-out infinite;
@@ -384,7 +434,7 @@ html:lang(ar) *,html:lang(ur) *,html:lang(hi) *,html:lang(bn) *,html:lang(zh-Han
 .win-coins img{height:calc(24*var(--u));width:auto;display:block}
 
 @media (prefers-reduced-motion:reduce){
-  .tile.pop,.tile.shake,.card,.sparkle,.tut-box{animation:none}
+  .tile.pop,.tile.shake,.card,.sparkle,.tut-box,.pet{animation:none}
   .tut-hand{animation:none}
   .cell.glow::after{animation:none;opacity:1}
   .img-btn,.ui-btn,.main-btn,.txt-btn,.ad-btn img,.ic-btn img,.row-btn img{transition:none}
@@ -448,31 +498,33 @@ html.native .sim-banner{display:none!important}
   <div class="board-wrap">
     <div class="reg-tab" id="regTab" role="img" aria-label="Bulunan fareler: 0 / 0"></div>
     <div class="tray">
-      <div class="well">
+      <div class="well" id="well">
+        <canvas class="sea-bg" id="seaCanvas" aria-hidden="true"></canvas>
         <div class="grid" id="grid" role="group" aria-label="bulmaca tablosu"></div>
+        <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
       </div>
     </div>
   </div>
 
   <div class="tools">
-    <button class="img-btn" type="button" id="btnHint" aria-label="İpucu: fare olamayacak kareleri işaretle">
-      <img src="ik-ampul.webp" width="159" height="160" alt="">
+    <button class="img-btn" type="button" id="btnHint" aria-label="İpucu: Popeye olamayacak tahtaları kır">
+      <img src="ik-ampul.webp" width="160" height="160" alt="">
       <span class="badge" id="badgeHint" aria-hidden="true"></span>
     </button>
-    <button class="img-btn" type="button" id="btnGlass" aria-label="Büyüteç: bir fareyi göster">
-      <img src="ik-buyutec.webp" width="161" height="160" alt="">
+    <button class="img-btn" type="button" id="btnGlass" aria-label="Dürbün: bir Popeye'ı göster">
+      <img src="ik-buyutec.webp" width="160" height="160" alt="">
       <span class="badge" id="badgeGlass" aria-hidden="true"></span>
     </button>
     <button class="img-btn" type="button" id="btnSkip" aria-label="Bölümü geç">
-      <img src="ik-oynat.webp" width="129" height="128" alt="">
-      <img class="ad-mark" src="ik-reklam.webp" width="162" height="160" alt="">
+      <img src="ik-oynat.webp" width="128" height="128" alt="">
+      <img class="ad-mark" src="ik-reklam.webp" width="160" height="160" alt="">
     </button>
   </div>
   </section>
 
   <div class="ad-band" id="adBand" aria-hidden="true"></div>
   <button class="ui-btn fs-btn" type="button" id="fs" aria-label="Tam ekran">
-    <img src="ui-fullscreen.webp" width="129" height="128" alt="">
+    <img src="ui-fullscreen.webp" width="128" height="128" alt="">
   </button>
 
 </main>
@@ -484,7 +536,7 @@ html.native .sim-banner{display:none!important}
 <script>
 /* Android uygulaması (Capacitor): <head>'deki küçük betik <html>'e 'native' sınıfı ekler */
 var IS_NATIVE = /(^|\s)native(\s|$)/.test(document.documentElement.className);
-/* @@I18N-BEGIN — çeviriler (sıra: tr en zh hi es fr ar bn pt ru ur); doğrudan burada düzenlenebilir (yerel üretici: /home/claude/tools/i18n_gen.py) */
+/* @@I18N-BEGIN — çeviriler (sıra: tr en zh hi es fr ar bn pt ru ur) */
 var LANGS = ["tr", "en", "zh", "hi", "es", "fr", "ar", "bn", "pt", "ru", "ur"];
 var I18N = {
   settings: ["Ayarlar", "Settings", "设置", "सेटिंग्स", "Ajustes", "Réglages", "الإعدادات", "সেটিংস", "Configurações", "Настройки", "ترتیبات"],
@@ -512,32 +564,32 @@ var I18N = {
   tutorial: ["ÖĞRETİCİ", "TUTORIAL", "教程", "ट्यूटोरियल", "TUTORIAL", "TUTORIEL", "تدريب", "টিউটোরিয়াল", "TUTORIAL", "ОБУЧЕНИЕ", "ٹیوٹوریل"],
   levelN: ["Bölüm {0}", "Level {0}", "第 {0} 关", "स्तर {0}", "Nivel {0}", "Niveau {0}", "المرحلة {0}", "লেভেল {0}", "Fase {0}", "Уровень {0}", "لیول {0}"],
   lives: ["Kalan can: {0} / {1}", "Lives left: {0} / {1}", "剩余生命：{0} / {1}", "बची जानें: {0} / {1}", "Vidas: {0} / {1}", "Vies restantes : {0} / {1}", "الأرواح المتبقية: {0} / {1}", "বাকি জীবন: {0} / {1}", "Vidas: {0} / {1}", "Жизни: {0} / {1}", "باقی جانیں: {0} / {1}"],
-  coins: ["{0} mama parası", "{0} food coins", "{0} 枚食物币", "{0} खाने के सिक्के", "{0} monedas de comida", "{0} pièces de croquettes", "{0} عملة طعام", "{0}টি খাবারের কয়েন", "{0} moedas de comida", "Монет на корм: {0}", "{0} کھانے کے سکے"],
+  coins: ["{0} denizci altını", "{0} sailor coins", "{0} 枚水手金币", "{0} नाविक सिक्के", "{0} monedas marineras", "{0} pièces de marin", "{0} عملة بحار", "{0}টি নাবিক কয়েন", "{0} moedas marinheiras", "Монет моряка: {0}", "{0} ملاح سکے"],
   rules: ["Kurallar", "Rules", "规则", "नियम", "Reglas", "Règles", "القواعد", "নিয়ম", "Regras", "Правила", "اصول"],
-  found: ["Bulunan fareler: {0} / {1}", "Mice found: {0} / {1}", "已找到老鼠：{0} / {1}", "मिले चूहे: {0} / {1}", "Ratones encontrados: {0} / {1}", "Souris trouvées : {0} / {1}", "الفئران التي وُجدت: {0} / {1}", "পাওয়া ইঁদুর: {0} / {1}", "Ratos encontrados: {0} / {1}", "Найдено мышей: {0} / {1}", "ملے چوہے: {0} / {1}"],
+  found: ["Bulunan Popeye: {0} / {1}", "Popeyes found: {0} / {1}", "已找到大力水手：{0} / {1}", "मिले पॉपआई: {0} / {1}", "Popeyes encontrados: {0} / {1}", "Popeyes trouvés : {0} / {1}", "باباي التي وُجدت: {0} / {1}", "পাওয়া পপআই: {0} / {1}", "Popeyes encontrados: {0} / {1}", "Найдено Попаев: {0} / {1}", "ملے پاپ آئی: {0} / {1}"],
   grid: ["{0}×{0} bulmaca tablosu", "{0}×{0} puzzle board", "{0}×{0} 谜题棋盘", "{0}×{0} पहेली बोर्ड", "Tablero de {0}×{0}", "Grille {0}×{0}", "لوحة لغز {0}×{0}", "{0}×{0} ধাঁধার বোর্ড", "Tabuleiro {0}×{0}", "Поле {0}×{0}", "{0}×{0} پہیلی بورڈ"],
-  hintBtn: ["İpucu: fare olamayacak kareleri işaretle", "Hint: mark squares that can't hold a mouse", "提示：标出不可能有老鼠的格子", "संकेत: जिन खानों में चूहा नहीं हो सकता, उन्हें चिह्नित करें", "Pista: marca las casillas donde no puede haber ratón", "Indice : marque les cases sans souris possible", "تلميح: علِّم المربعات التي لا يمكن أن يكون فيها فأر", "ইঙ্গিত: যে ঘরে ইঁদুর থাকতে পারে না, সেগুলো চিহ্নিত করো", "Dica: marca as casas onde não pode haver rato", "Подсказка: отметить клетки, где мыши быть не может", "اشارہ: وہ خانے نشان زد کریں جہاں چوہا نہیں ہو سکتا"],
-  glassBtn: ["Büyüteç: bir fareyi göster", "Magnifier: reveal a mouse", "放大镜：找出一只老鼠", "आवर्धक: एक चूहा दिखाएँ", "Lupa: muestra un ratón", "Loupe : révèle une souris", "العدسة: أظهِر فأرًا", "আতশ কাচ: একটি ইঁদুর দেখাও", "Lupa: mostra um rato", "Лупа: показать мышь", "محدب عدسہ: ایک چوہا دکھائیں"],
+  hintBtn: ["İpucu: Popeye olamayacak tahtaları kır", "Hint: crack planks that can't hold Popeye", "提示：敲开不可能有大力水手的木板", "संकेत: जहाँ पॉपआई नहीं हो सकता उन तख्तों को तोड़ें", "Pista: rompe las tablas donde no puede estar Popeye", "Indice : brise les planches sans Popeye possible", "تلميح: اكسر الألواح التي لا يمكن أن يكون فيها باباي", "ইঙ্গিত: যেখানে পপআই থাকতে পারে না সেগুলো ভাঙো", "Dica: quebre as tábuas onde não pode haver Popeye", "Подсказка: сломать доски без Попая", "اشارہ: وہ تختے توڑیں جہاں پاپ آئی نہیں ہو سکتا"],
+  glassBtn: ["Dürbün: bir Popeye'ı göster", "Spyglass: reveal a Popeye", "望远镜：找出一个大力水手", "दूरबीन: एक पॉपआई दिखाएँ", "Catalejo: muestra un Popeye", "Longue-vue : révèle un Popeye", "المنظار: أظهِر باباي", "দূরবীন: একটি পপআই দেখাও", "Luneta: mostra um Popeye", "Подзорная труба: показать Попая", "دوربین: ایک پاپ آئی دکھائیں"],
   usesLeft: [", {0} hak", ", {0} left", "，剩 {0} 次", ", {0} बचे", ", quedan {0}", ", {0} restants", "، المتبقي {0}", ", বাকি {0}", ", restam {0}", ", осталось {0}", "، {0} باقی"],
   usesOut: [", hak bitti, reklamla al", ", none left, get more with an ad", "，次数用完，看广告获取", ", खत्म, विज्ञापन देखकर पाएँ", ", agotado, consigue más con un anuncio", ", épuisé, obtiens-en avec une pub", "، نفدت، احصل على المزيد بإعلان", ", শেষ, বিজ্ঞাপন দেখে নাও", ", acabou, ganhe mais com um anúncio", ", закончились, получи за рекламу", "، ختم، اشتہار سے حاصل کریں"],
   cell: ["Satır {0}, sütun {1}: {2}", "Row {0}, column {1}: {2}", "第 {0} 行，第 {1} 列：{2}", "पंक्ति {0}, स्तंभ {1}: {2}", "Fila {0}, columna {1}: {2}", "Ligne {0}, colonne {1} : {2}", "الصف {0}، العمود {1}: {2}", "সারি {0}, কলাম {1}: {2}", "Linha {0}, coluna {1}: {2}", "Ряд {0}, столбец {1}: {2}", "قطار {0}، کالم {1}: {2}"],
-  cClosed: ["kapalı", "closed", "未翻开", "बंद", "cerrada", "fermée", "مغلق", "বন্ধ", "fechada", "закрыта", "بند"],
-  cPaw: ["pati işareti", "paw mark", "爪印", "पंजे का निशान", "marca de pata", "marque de patte", "علامة مخلب", "থাবার চিহ্ন", "marca de pata", "метка-лапка", "پنجے کا نشان"],
-  cMouse: ["fare", "mouse", "老鼠", "चूहा", "ratón", "souris", "فأر", "ইঁদুর", "rato", "мышь", "چوہا"],
-  rule1: ["Her renkte 1 fare", "1 mouse per color", "每种颜色 1 只老鼠", "हर रंग में 1 चूहा", "1 ratón por color", "1 souris par couleur", "فأر واحد لكل لون", "প্রতি রঙে ১টি ইঁদুর", "1 rato por cor", "1 мышь на цвет", "ہر رنگ میں 1 چوہا"],
-  rule2: ["Her satır ve sütunda 1 fare", "1 mouse per row and column", "每行每列 1 只老鼠", "हर पंक्ति और स्तंभ में 1 चूहा", "1 ratón por fila y columna", "1 souris par ligne et colonne", "فأر واحد في كل صف وعمود", "প্রতি সারি ও কলামে ১টি ইঁদুর", "1 rato por linha e coluna", "1 мышь в ряду и столбце", "ہر قطار اور کالم میں 1 چوہا"],
-  rule3: ["Fareler birbirine değmez", "Mice never touch", "老鼠互不相邻", "चूहे एक-दूसरे को नहीं छूते", "Los ratones no se tocan", "Les souris ne se touchent pas", "الفئران لا تتلامس", "ইঁদুররা একে অপরকে ছোঁয় না", "Os ratos não se tocam", "Мыши не касаются друг друга", "چوہے ایک دوسرے کو نہیں چھوتے"],
+  cClosed: ["sağlam tahta", "intact plank", "完好木板", "साबुत तख्ता", "tabla intacta", "planche intacte", "لوح سليم", "অক্ষত কাঠ", "tábua intacta", "целая доска", "ثابت تختہ"],
+  cPaw: ["kırık su çukuru", "broken water hole", "破开的水洞", "टूटा पानी का गड्ढा", "agujero de agua", "trou d'eau", "حفرة ماء", "ভাঙা পানির গর্ত", "buraco d'água", "пролом с водой", "ٹوٹا پانی کا گڑھا"],
+  cMouse: ["Popeye", "Popeye", "大力水手", "पॉपआई", "Popeye", "Popeye", "باباي", "পপআই", "Popeye", "Попай", "پاپ آئی"],
+  rule1: ["Her renkte 1 Popeye", "1 Popeye per color", "每种颜色 1 个大力水手", "हर रंग में 1 पॉपआई", "1 Popeye por color", "1 Popeye par couleur", "باباي واحد لكل لون", "প্রতি রঙে ১টি পপআই", "1 Popeye por cor", "1 Попай на цвет", "ہر رنگ میں 1 پاپ آئی"],
+  rule2: ["Her satır ve sütunda 1 Popeye", "1 Popeye per row and column", "每行每列 1 个大力水手", "हर पंक्ति और स्तंभ में 1 पॉपआई", "1 Popeye por fila y columna", "1 Popeye par ligne et colonne", "باباي واحد في كل صف وعمود", "প্রতি সারি ও কলামে ১টি পপআই", "1 Popeye por linha e coluna", "1 Попай в ряду и столбце", "ہر قطار اور کالم میں 1 پاپ آئی"],
+  rule3: ["Popeye'lar birbirine değmez", "Popeyes never touch", "大力水手互不相邻", "पॉपआई एक-दूसरे को नहीं छूते", "Los Popeyes no se tocan", "Les Popeyes ne se touchent pas", "باباي لا يتلامسون", "পপআইরা একে অপরকে ছোঁয় না", "Os Popeyes não se tocam", "Попаи не касаются", "پاپ آئی ایک دوسرے کو نہیں چھوتے"],
   skip: ["Geç", "Skip", "跳过", "छोड़ें", "Saltar", "Passer", "تخطَّ", "বাদ দাও", "Pular", "Пропустить", "چھوڑیں"],
-  tut1: ["Her renkte bir fare saklanıyor. Buraya iki kez hızlıca dokun!", "A mouse hides in every color. Double-tap here!", "每种颜色里都藏着一只老鼠。快速点这里两下！", "हर रंग में एक चूहा छिपा है। यहाँ जल्दी से दो बार टैप करें!", "En cada color se esconde un ratón. ¡Toca aquí dos veces rápido!", "Une souris se cache dans chaque couleur. Touche ici deux fois vite !", "في كل لون فأر مختبئ. انقر هنا مرتين بسرعة!", "প্রতিটি রঙে একটি ইঁদুর লুকিয়ে আছে। এখানে দ্রুত দুবার ট্যাপ করো!", "Em cada cor há um rato escondido. Toque aqui duas vezes rápido!", "В каждом цвете прячется мышь. Быстро нажми сюда дважды!", "ہر رنگ میں ایک چوہا چھپا ہے۔ یہاں جلدی سے دو بار ٹیپ کریں!"],
-  tut2: ["Bu renkte tek kare var. İki kez dokun!", "This color has only one square. Double-tap it!", "这种颜色只有一个格子。点两下！", "इस रंग में सिर्फ़ एक खाना है। दो बार टैप करें!", "Este color tiene una sola casilla. ¡Tócala dos veces!", "Cette couleur n'a qu'une case. Touche-la deux fois !", "هذا اللون فيه مربع واحد فقط. انقر مرتين!", "এই রঙে মাত্র একটি ঘর। দুবার ট্যাপ করো!", "Esta cor tem só uma casa. Toque duas vezes!", "В этом цвете одна клетка. Нажми дважды!", "اس رنگ میں صرف ایک خانہ ہے۔ دو بار ٹیپ کریں!"],
+  tut1: ["Her renkte bir Popeye denizde saklanıyor. Buraya iki kez hızlıca dokun!", "A Popeye hides under every color. Double-tap here!", "每种颜色下都藏着一个大力水手。快速点这里两下！", "हर रंग के नीचे एक पॉपआई छिपा है। यहाँ जल्दी से दो बार टैप करें!", "Bajo cada color se esconde un Popeye. ¡Toca aquí dos veces rápido!", "Un Popeye se cache sous chaque couleur. Touche ici deux fois vite !", "تحت كل لون يختبئ باباي. انقر هنا مرتين بسرعة!", "প্রতিটি রঙের নিচে একজন পপআই লুকিয়ে আছে। এখানে দ্রুত দুবার ট্যাপ করো!", "Sob cada cor há um Popeye escondido. Toque aqui duas vezes rápido!", "Под каждым цветом прячется Попай. Быстро нажми сюда дважды!", "ہر رنگ کے نیچے ایک پاپ آئی چھپا ہے۔ یہاں جلدی سے دو بار ٹیپ کریں!"],
+  tut2: ["Bu renkte tek tahta var. İki kez dokun!", "This color has only one plank. Double-tap it!", "这种颜色只有一块木板。点两下！", "इस रंग में सिर्फ़ एक तख्ता है। दो बार टैप करें!", "Este color tiene una sola tabla. ¡Tócala dos veces!", "Cette couleur n'a qu'une planche. Touche-la deux fois !", "هذا اللون فيه لوح واحد فقط. انقر مرتين!", "এই রঙে মাত্র একটি কাঠ। দুবার ট্যাপ করো!", "Esta cor tem só uma tábua. Toque duas vezes!", "В этом цвете одна доска. Нажми дважды!", "اس رنگ میں صرف ایک تختہ ہے۔ دو بار ٹیپ کریں!"],
   tut3: ["Sıra sende", "Your turn", "轮到你了", "अब आपकी बारी", "Te toca", "À toi", "دورك", "এবার তোমার পালা", "Sua vez", "Твой ход", "آپ کی باری"],
-  tut4: ["Son fareyi sen bul!", "Find the last mouse!", "找出最后一只老鼠！", "आख़िरी चूहा खोजें!", "¡Encuentra el último ratón!", "Trouve la dernière souris !", "اعثر على الفأر الأخير!", "শেষ ইঁদুরটা খুঁজে বের করো!", "Encontre o último rato!", "Найди последнюю мышь!", "آخری چوہا ڈھونڈیں!"],
-  tutWrong: ["Burada olamaz. Tekrar dene!", "Can't be here. Try again!", "不可能在这里。再试一次！", "यहाँ नहीं हो सकता। फिर कोशिश करें!", "Aquí no puede estar. ¡Prueba otra vez!", "Pas possible ici. Réessaie !", "لا يمكن أن يكون هنا. حاول مجددًا!", "এখানে থাকতে পারে না। আবার চেষ্টা করো!", "Não pode estar aqui. Tente de novo!", "Здесь её быть не может. Попробуй ещё!", "یہاں نہیں ہو سکتا۔ دوبارہ کوشش کریں!"],
-  tutRow: ["Aynı satırda başka fare olmaz", "No other mouse in the same row", "同一行不会有别的老鼠", "उसी पंक्ति में दूसरा चूहा नहीं होता", "No hay otro ratón en la misma fila", "Pas d'autre souris sur la même ligne", "لا فأر آخر في الصف نفسه", "একই সারিতে আর কোনো ইঁদুর নেই", "Não há outro rato na mesma linha", "В этом ряду других мышей нет", "اسی قطار میں کوئی اور چوہا نہیں"],
+  tut4: ["Son Popeye'ı sen bul!", "Find the last Popeye!", "找出最后一个大力水手！", "आख़िरी पॉपआई खोजें!", "¡Encuentra el último Popeye!", "Trouve le dernier Popeye !", "اعثر على باباي الأخير!", "শেষ পপআইকে খুঁজে বের করো!", "Encontre o último Popeye!", "Найди последнего Попая!", "آخری پاپ آئی ڈھونڈیں!"],
+  tutWrong: ["Burada olamaz. Tekrar dene!", "Can't be here. Try again!", "不可能在这里。再试一次！", "यहाँ नहीं हो सकता। फिर कोशिश करें!", "Aquí no puede estar. ¡Prueba otra vez!", "Pas possible ici. Réessaie !", "لا يمكن أن يكون هنا. حاول مجددًا!", "এখানে থাকতে পারে না। আবার চেষ্টা করো!", "Não pode estar aqui. Tente de novo!", "Здесь его быть не может. Попробуй ещё!", "یہاں نہیں ہو سکتا۔ دوبارہ کوشش کریں!"],
+  tutRow: ["Aynı satırda başka Popeye olmaz", "No other Popeye in the same row", "同一行不会有别的大力水手", "उसी पंक्ति में दूसरा पॉपआई नहीं होता", "No hay otro Popeye en la misma fila", "Pas d'autre Popeye sur la même ligne", "لا باباي آخر في الصف نفسه", "একই সারিতে আর কোনো পপআই নেই", "Não há outro Popeye na mesma linha", "В этом ряду других Попаев нет", "اسی قطار میں کوئی اور پاپ آئی نہیں"],
   tutCol: ["Aynı sütunda da olmaz", "Or in the same column", "同一列也不会有", "उसी स्तंभ में भी नहीं", "Ni en la misma columna", "Ni dans la même colonne", "ولا في العمود نفسه", "একই কলামেও না", "Nem na mesma coluna", "И в этом столбце тоже", "اسی کالم میں بھی نہیں"],
   tutColor: ["Aynı renkte de olmaz", "Or in the same color", "同一颜色也不会有", "उसी रंग में भी नहीं", "Ni en el mismo color", "Ni dans la même couleur", "ولا في اللون نفسه", "একই রঙেও না", "Nem na mesma cor", "И в этом цвете тоже", "اسی رنگ میں بھی نہیں"],
-  tutTap: ["Tek dokunuş pati koyar ya da kaldırır.", "One tap places or removes a paw.", "点一下放置或移除爪印。", "एक टैप से पंजा लगता या हटता है।", "Un toque pone o quita una pata.", "Un appui pose ou retire une patte.", "نقرة واحدة تضع مخلبًا أو تزيله.", "এক ট্যাপে থাবা বসে বা সরে যায়।", "Um toque coloca ou tira uma pata.", "Одно касание ставит или убирает лапку.", "ایک ٹیپ پنجہ لگاتا یا ہٹاتا ہے۔"],
-  tip: ["Her satırda, sütunda ve renkte 1 fare var; fareler birbirine değmez.", "Each row, column and color has 1 mouse; mice never touch.", "每行、每列、每种颜色各有 1 只老鼠；老鼠互不相邻。", "हर पंक्ति, स्तंभ और रंग में 1 चूहा है; चूहे एक-दूसरे को नहीं छूते।", "Cada fila, columna y color tiene 1 ratón; los ratones no se tocan.", "Chaque ligne, colonne et couleur a 1 souris ; elles ne se touchent pas.", "في كل صف وعمود ولون فأر واحد، والفئران لا تتلامس.", "প্রতিটি সারি, কলাম ও রঙে ১টি ইঁদুর; ইঁদুররা একে অপরকে ছোঁয় না।", "Cada linha, coluna e cor tem 1 rato; os ratos não se tocam.", "В каждом ряду, столбце и цвете 1 мышь; мыши не касаются.", "ہر قطار، کالم اور رنگ میں 1 چوہا ہے؛ چوہے ایک دوسرے کو نہیں چھوتے۔"],
+  tutTap: ["Tek dokunuş tahtayı kırıp su çukuru açar ya da kapatır.", "One tap cracks a plank open to the sea or seals it.", "点一下敲开木板露出海水或复原。", "एक टैप तख्ते को तोड़कर पानी दिखाता है या बंद करता है।", "Un toque rompe la tabla hacia el mar o la cierra.", "Un appui brise la planche vers la mer ou la referme.", "نقرة واحدة تكسر اللوح نحو البحر أو تغلقه.", "এক ট্যাপে কাঠ ভেঙে সমুদ্র দেখা যায় বা বন্ধ হয়।", "Um toque quebra a tábua para o mar ou fecha.", "Одно касание ломает доску до воды или чинит её.", "ایک ٹیپ تختہ توڑ کر سمندر دکھاتا یا بند کرتا ہے۔"],
+  tip: ["Her satırda, sütunda ve renkte 1 Popeye var; Popeye'lar birbirine değmez.", "Each row, column and color has 1 Popeye; Popeyes never touch.", "每行、每列、每种颜色各有 1 个大力水手；互不相邻。", "हर पंक्ति, स्तंभ और रंग में 1 पॉपआई है; वे एक-दूसरे को नहीं छूते।", "Cada fila, columna y color tiene 1 Popeye; no se tocan.", "Chaque ligne, colonne et couleur a 1 Popeye ; ils ne se touchent pas.", "في كل صف وعمود ولون باباي واحد، ولا يتلامسون.", "প্রতিটি সারি, কলাম ও রঙে ১টি পপআই; তারা একে অপরকে ছোঁয় না।", "Cada linha, coluna e cor tem 1 Popeye; não se tocam.", "В каждом ряду, столбце и цвете 1 Попай; они не касаются.", "ہر قطار، کالم اور رنگ میں 1 پاپ آئی ہے؛ وہ ایک دوسرے کو نہیں چھوتے۔"],
   winAgain: ["Yine başardın!", "You did it again!", "又成功了！", "फिर से कर दिखाया!", "¡Lo lograste otra vez!", "Encore réussi !", "نجحت مرة أخرى!", "আবারও পেরেছ!", "Conseguiu de novo!", "Снова получилось!", "پھر کامیاب!"],
   winTitle: ["Bölüm tamam!", "Level complete!", "过关啦！", "स्तर पूरा!", "¡Nivel superado!", "Niveau réussi !", "اكتملت المرحلة!", "লেভেল শেষ!", "Fase concluída!", "Уровень пройден!", "لیول مکمل!"],
   stars: ["3 yıldızdan {0}", "{0} of 3 stars", "3 颗星中的 {0} 颗", "3 में से {0} सितारे", "{0} de 3 estrellas", "{0} étoiles sur 3", "{0} من 3 نجوم", "৩টির মধ্যে {0}টি তারা", "{0} de 3 estrelas", "{0} из 3 звёзд", "3 میں سے {0} ستارے"],
@@ -549,7 +601,7 @@ var I18N = {
   outText: ["Canların dolsun, kaldığın yerden devam et.", "Refill your lives and pick up where you left off.", "补满生命，从刚才的地方继续。", "जानें भरें और वहीं से जारी रखें।", "Recupera tus vidas y sigue donde ibas.", "Recharge tes vies et reprends où tu en étais.", "املأ أرواحك وتابع من حيث توقفت.", "জীবন ভরে নাও, যেখানে ছিলে সেখান থেকে চালাও।", "Recupere as vidas e continue de onde parou.", "Восстанови жизни и продолжай с того же места.", "جانیں بھریں اور وہیں سے جاری رکھیں۔"],
   adLife: ["Reklam izle, canlar dolsun", "Watch an ad, refill lives", "看广告补满生命", "विज्ञापन देखें, जानें भरें", "Mira un anuncio y recupera vidas", "Regarde une pub, récupère tes vies", "شاهد إعلانًا لتملأ الأرواح", "বিজ্ঞাপন দেখো, জীবন ভরো", "Veja um anúncio e recupere vidas", "Реклама — и жизни снова полны", "اشتہار دیکھیں، جانیں بھریں"],
   hintsOut: ["İpucu hakkın bitti", "Out of hints", "提示用完了", "संकेत खत्म", "Sin pistas", "Plus d'indices", "نفدت التلميحات", "ইঙ্গিত শেষ", "Sem dicas", "Подсказки кончились", "اشارے ختم"],
-  glassOut: ["Büyüteç hakkın bitti", "Out of magnifiers", "放大镜用完了", "आवर्धक खत्म", "Sin lupas", "Plus de loupes", "نفدت العدسات", "আতশ কাচ শেষ", "Sem lupas", "Лупы кончились", "عدسے ختم"],
+  glassOut: ["Dürbün hakkın bitti", "Out of spyglasses", "望远镜用完了", "दूरबीन खत्म", "Sin catalejos", "Plus de longues-vues", "نفدت المناظير", "দূরবীন শেষ", "Sem lunetas", "Трубы кончились", "دوربین ختم"],
   skipTitle: ["Bölümü geç", "Skip level", "跳过关卡", "लेवल छोड़ें", "Saltar nivel", "Passer le niveau", "تخطي المرحلة", "লেভেল বাদ দাও", "Pular fase", "Пропустить уровень", "لیول چھوڑیں"],
   skipText: ["Reklam izle, bu bölümü geç. Sonraki bölüm biraz daha kolay gelir.", "Watch an ad to skip this level. The next one will be a bit easier.", "看广告跳过本关，下一关会简单一些。", "विज्ञापन देखकर यह लेवल छोड़ें। अगला लेवल थोड़ा आसान होगा।", "Mira un anuncio y salta este nivel. El siguiente será un poco más fácil.", "Regarde une pub pour passer ce niveau. Le suivant sera un peu plus facile.", "شاهد إعلانًا لتخطي هذه المرحلة. ستكون المرحلة التالية أسهل قليلًا.", "বিজ্ঞাপন দেখে এই লেভেল বাদ দাও। পরের লেভেল একটু সহজ হবে।", "Veja um anúncio para pular esta fase. A próxima será um pouco mais fácil.", "Посмотри рекламу, чтобы пропустить уровень. Следующий будет чуть легче.", "اشتہار دیکھ کر یہ لیول چھوڑیں۔ اگلا لیول تھوڑا آسان ہوگا۔"],
   adSkip: ["Reklam izle, geç", "Watch an ad, skip", "看广告跳过", "विज्ञापन देखें, छोड़ें", "Mira un anuncio, salta", "Regarde une pub, passe", "شاهد إعلانًا وتخطَّ", "বিজ্ঞাপন দেখো, বাদ দাও", "Veja um anúncio, pule", "Реклама и пропуск", "اشتہار دیکھیں، چھوڑیں"],
@@ -1110,14 +1162,14 @@ var HINT_MARKS = 5;      /* bir ampul en çok kaç kareyi işaretler */
 /* reklam izleyince yardım hakları başlangıç sayısına dolar: ampul 5, büyüteç 3 */
 var HELP_START = { hints: 5, glasses: 3 };
 
-/* Fare animasyonları (8x2 sprite) */
+/* Popeye denizden çıkış ve bekleme animasyonları (4x2 sprite, 8 kare) */
 var SPRITES = {
-  emerge: { src: 'fare-cikis.webp', cols: 8, rows: 2, frames: 12,
-            durations: [170,170,170,170,170,170,170,170,170,170,170,170] },
-  idle:   { src: 'fare-idle.webp',  cols: 8, rows: 2, frames: 12,
-            durations: [170,170,170,170,170,170,170,170,170,170,170,170] }
+  emerge: { src: 'fare-cikis.webp', cols: 4, rows: 2, frames: 8,
+            durations: [95,105,110,120,130,140,150,160] },
+  idle:   { src: 'fare-idle.webp',  cols: 4, rows: 2, frames: 8,
+            durations: [165,165,165,165,165,165,165,165] }
 };
-/* false: açılan fare bir kez çıkar, sonra sonsuza dek idle */
+/* false: açılan Popeye bir kez çıkar, sonra sonsuza dek idle */
 var DEMO_LOOP = false;
 
 var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1158,7 +1210,7 @@ function newState() {
 /* =====================================================================
    I. YARDIMCILAR
    ===================================================================== */
-/* hücre durumları: 'closed' (düz kare), 'paw' (oyuncunun "burada yok" işareti), 'mouse' (açıldı) */
+/* hücre durumları: 'closed' (sağlam ahşap), 'paw' (kırık su çukuru), 'mouse' (Popeye çıktı) */
 function $(id) { return document.getElementById(id); }
 function regionOf(r, c) { return LEVEL.regions[r][c]; }
 function isMouse(r, c) { return LEVEL.solution[r] === c; }
@@ -1170,7 +1222,7 @@ function restartClass(el, cls) { el.classList.remove(cls); void el.offsetWidth; 
 function fmtCoins(v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
 /* ---------- resim rakamlar ---------- */
-var DIGIT_W = { '0':53, '1':44, '2':41, '3':48, '4':53, '5':49, '6':50, '7':49, '8':49, '9':48, '/':44, ':':35 };
+var DIGIT_W = { '0':46, '1':46, '2':46, '3':46, '4':46, '5':46, '6':46, '7':46, '8':46, '9':46, '/':29, ':':31 };
 var DIGIT_FILE = { '/':'bolu', ':':'iki-nokta' };
 /* "0-9 / :" dizisini rakam resimlerine çevirir (64 px yüksek kaynaklar); diğer karakterler atlanır */
 function digitsHTML(str, h, label) {
@@ -1567,12 +1619,211 @@ function onCellClick(e) {
   S.cells[r][c] = st === 'paw' ? 'closed' : 'paw';
   paintCell(r, c);
   playPop();
-  if (!REDUCED) restartClass(v.img, 'pop');
+  if (!REDUCED) {
+    restartClass(v.img, 'pop');
+    if (S.cells[r][c] === 'paw' && window.SeaFX) SeaFX.burst(r, c, LEVEL.tiles[regionOf(r, c)], false);
+  }
 }
+
+/* ---------- Canlı akan deniz + kırılan ahşap kıymıkları & su sıçraması (SeaFX) ---------- */
+var SeaFX = (function () {
+  var TILE_HEX = ['#e64b45','#f4b835','#3a8ee6','#9456d6','#ec6ca8','#27b5a5','#f27d2c','#43b654','#a36f46'];
+  var seaC = null, seaX = null, fxC = null, fxX = null, wellEl = null;
+  var W = 320, H = 320, DPR = 1, running = false, lastT = 0, phase = 0;
+  var ripples = [], parts = [];
+
+  function init() {
+    wellEl = $('well');
+    seaC = $('seaCanvas');
+    fxC = $('fxCanvas');
+    if (!wellEl || !seaC || !fxC) return;
+    seaX = seaC.getContext('2d');
+    fxX = fxC.getContext('2d');
+    resize();
+    if (!running) {
+      running = true;
+      lastT = nowMs();
+      requestAnimationFrame(loop);
+    }
+  }
+
+  function resize() {
+    if (!wellEl || !seaC || !fxC) return;
+    var r = wellEl.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.round(r.width);
+    H = Math.round(r.height);
+    if (seaC.width !== Math.round(W * DPR) || seaC.height !== Math.round(H * DPR)) {
+      seaC.width = Math.round(W * DPR); seaC.height = Math.round(H * DPR);
+      fxC.width = Math.round(W * DPR);  fxC.height = Math.round(H * DPR);
+      seaX.setTransform(DPR, 0, 0, DPR, 0, 0);
+      fxX.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+  }
+
+  function cellCenter(r, c) {
+    if (!LEVEL || !wellEl) return { x: W * 0.5, y: H * 0.5, s: W / 6 };
+    var grid = $('grid');
+    var wr = wellEl.getBoundingClientRect(), gr = grid.getBoundingClientRect();
+    var cs = gr.width / LEVEL.size;
+    return {
+      x: (gr.left - wr.left) + (c + 0.5) * cs,
+      y: (gr.top - wr.top) + (r + 0.5) * cs,
+      s: cs
+    };
+  }
+
+  function burst(r, c, colorIdx, big) {
+    resize();
+    var p = cellCenter(r, c);
+    var col = TILE_HEX[colorIdx] || '#d99852';
+    ripples.push({ x: p.x, y: p.y, r: p.s * 0.14, maxR: p.s * (big ? 1.15 : 0.72), a: big ? 0.92 : 0.72, spd: p.s * (big ? 2.1 : 1.5) });
+    if (big) ripples.push({ x: p.x, y: p.y, r: p.s * 0.06, maxR: p.s * 0.82, a: 0.85, spd: p.s * 1.4 });
+    var count = big ? 16 : 10, i;
+    for (i = 0; i < count; i++) {
+      var ang = (Math.PI * 2 * i / count) + (Math.random() - 0.5) * 0.45;
+      var spd = p.s * (big ? (1.4 + Math.random() * 2.2) : (0.9 + Math.random() * 1.5));
+      var isDrop = (i % 2 === 0);
+      parts.push({
+        x: p.x + Math.cos(ang) * p.s * 0.12,
+        y: p.y + Math.sin(ang) * p.s * 0.12,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - p.s * (big ? 1.1 : 0.65),
+        g: p.s * 4.4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 14,
+        sz: p.s * (isDrop ? (0.055 + Math.random() * 0.045) : (0.08 + Math.random() * 0.065)),
+        col: isDrop ? (Math.random() < 0.45 ? '#ffffff' : '#8ef4ff') : (Math.random() < 0.42 ? '#d7a164' : col),
+        drop: isDrop,
+        life: 0,
+        maxLife: big ? (0.48 + Math.random() * 0.22) : (0.34 + Math.random() * 0.16)
+      });
+    }
+  }
+
+  function drawSea(dt) {
+    if (!seaX) return;
+    if (!REDUCED) phase += dt * 1.15;
+    /* Zengin güneşli lagün okyanus tabanı */
+    var grad = seaX.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#0a7ca8');
+    grad.addColorStop(0.5, '#12a3c4');
+    grad.addColorStop(1, '#08638c');
+    seaX.fillStyle = grad;
+    seaX.fillRect(0, 0, W, H);
+
+    /* Akan akıntı dalga şeritleri (sol-üstten sağ-alta canlı akış) */
+    seaX.save();
+    var step = Math.max(18, W / 12);
+    var i, y, x;
+    for (i = -2; i < Math.ceil(H / step) + 3; i++) {
+      var baseY = i * step + ((phase * 14) % step);
+      seaX.beginPath();
+      for (x = -16; x <= W + 16; x += 18) {
+        y = baseY + Math.sin(x * 0.028 + phase * 1.8 + i * 0.9) * 5.5
+                  + Math.cos(x * 0.015 - phase * 1.2 + i * 0.4) * 3.5;
+        if (x === -16) seaX.moveTo(x, y); else seaX.lineTo(x, y);
+      }
+      seaX.strokeStyle = (i % 2 === 0) ? 'rgba(135, 238, 255, 0.22)' : 'rgba(6, 56, 86, 0.18)';
+      seaX.lineWidth = (i % 2 === 0) ? 4.2 : 5.5;
+      seaX.lineCap = 'round';
+      seaX.stroke();
+    }
+
+    /* Parlayan güneş kostikleri (deniz altı ışık halkaları) */
+    var cCount = 9;
+    for (i = 0; i < cCount; i++) {
+      var cx = ((i * 73.7 + phase * (16 + (i % 3) * 5)) % (W + 80)) - 40;
+      var cy = ((i * 51.3 + Math.sin(phase * 0.9 + i) * 18 + phase * 8) % (H + 80)) - 40;
+      var rad = 18 + (i % 4) * 9 + Math.sin(phase * 2.1 + i * 1.7) * 4;
+      var rg = seaX.createRadialGradient(cx, cy, 1, cx, cy, rad);
+      rg.addColorStop(0, 'rgba(215, 252, 255, 0.26)');
+      rg.addColorStop(0.55, 'rgba(98, 224, 245, 0.10)');
+      rg.addColorStop(1, 'rgba(98, 224, 245, 0)');
+      seaX.fillStyle = rg;
+      seaX.beginPath();
+      seaX.arc(cx, cy, rad, 0, Math.PI * 2);
+      seaX.fill();
+    }
+
+    /* İnce beyaz deniz köpüğü pırıltıları */
+    for (i = 0; i < 14; i++) {
+      var sx = ((i * 47.3 + phase * 22) % (W + 20)) - 10;
+      var sy = ((i * 63.1 + phase * 11 + Math.sin(phase * 1.5 + i) * 9) % (H + 20)) - 10;
+      var tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(phase * 3.4 + i * 2.3));
+      seaX.fillStyle = 'rgba(255, 255, 255, ' + tw.toFixed(2) + ')';
+      seaX.beginPath();
+      seaX.ellipse(sx, sy, 4.5, 1.8, -0.25, 0, Math.PI * 2);
+      seaX.fill();
+    }
+
+    /* Etkileşimli su sıçrama halkaları */
+    for (i = ripples.length - 1; i >= 0; i--) {
+      var rp = ripples[i];
+      rp.r += rp.spd * dt;
+      var t = rp.r / rp.maxR;
+      if (t >= 1) { ripples.splice(i, 1); continue; }
+      seaX.strokeStyle = 'rgba(235, 252, 255, ' + ((1 - t) * rp.a).toFixed(2) + ')';
+      seaX.lineWidth = Math.max(1.2, (1 - t) * 4.5);
+      seaX.beginPath();
+      seaX.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      seaX.stroke();
+    }
+    seaX.restore();
+  }
+
+  function drawFX(dt) {
+    if (!fxX) return;
+    fxX.clearRect(0, 0, W, H);
+    if (!parts.length) return;
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.life += dt;
+      if (p.life >= p.maxLife) { parts.splice(i, 1); continue; }
+      p.vy += p.g * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vrot * dt;
+      var alpha = 1 - (p.life / p.maxLife);
+      fxX.save();
+      fxX.globalAlpha = Math.max(0, alpha);
+      fxX.translate(p.x, p.y);
+      fxX.rotate(p.rot);
+      fxX.fillStyle = p.col;
+      if (p.drop) {
+        fxX.beginPath();
+        fxX.arc(0, 0, p.sz * 0.55, 0, Math.PI * 2);
+        fxX.fill();
+      } else {
+        /* Kırılan ahşap kıymığı */
+        fxX.fillRect(-p.sz * 0.7, -p.sz * 0.24, p.sz * 1.4, p.sz * 0.48);
+        fxX.strokeStyle = 'rgba(55, 24, 8, 0.55)';
+        fxX.lineWidth = 1;
+        fxX.strokeRect(-p.sz * 0.7, -p.sz * 0.24, p.sz * 1.4, p.sz * 0.48);
+      }
+      fxX.restore();
+    }
+  }
+
+  function loop(t) {
+    if (!running) return;
+    var dt = Math.min(0.05, Math.max(0.004, (t - lastT) / 1000));
+    lastT = t;
+    if (!document.hidden) {
+      drawSea(dt);
+      drawFX(dt);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', resize);
+  return { init: init, resize: resize, burst: burst };
+})();
 
 /* ---------- Sesler ---------- */
 var SOUNDS = { fare: 'ses-fare.mp3', tap: 'pop-1.mp3', pop1: 'pop-1.mp3', pop2: 'pop-2.mp3', pop3: 'pop-3.mp3', pop4: 'pop-4.mp3', pop5: 'pop-5.mp3', pop6: 'pop-6.mp3', pop7: 'pop-7.mp3', pop8: 'pop-8.mp3' }, SOUND_CACHE = {};
-/* pati sesi: 8 pop sırayla, sonra başa */
+/* tahta kırılma + su sesi: 8 nota sırayla, sonra başa */
 var POP_I = 0;
 function playPop() { POP_I = POP_I % 8 + 1; playSound('pop' + POP_I); }
 /* Ayarlar'da "Ses" kapalıysa hiçbir efekt çalmaz; vol verilmezse 1 */
@@ -1624,17 +1875,14 @@ Music.init();
   if (Music.el) Music.el.addEventListener('playing', off);
   document.addEventListener('visibilitychange', function () { Music.sync(); });
 })();
-/* ---------- Kazanma / kaybetme karakteri (kartın üstünde duran animasyonlu fare + ses) ----------
-   Sprite: 6x2, 12 kare, her sayfanın kendi kare boyu ve süresi; CSS background-position + setTimeout.
-   Kazanınca 3 kutlamadan biri (art arda aynısı değil) + eşli ses bir kez.
-   Kaybedince ağlayan fare, ses-aglama bir kez, bitince ses-kayip-loop kart kapanana dek döner.
-   Sesler Ses ayarına uyar; ses çalarken müzik susar (Music.duck), kart kapanınca geri gelir. */
+/* ---------- Kazanma / kaybetme karakteri (kartın üstünde duran animasyonlu Popeye + ses) ----------
+   Sprite: 4x2, 8 kare, her sayfanın kendi kare boyu ve süresi; CSS background-position + setTimeout. */
 var CELEB_PFX = '';
 var CELEB = {
-  alkis:   { src: 'kutlama-alkis.webp',   cw: 160, ch: 240, ms: 140, snd: 'ses-alkis.mp3' },
-  duduk:   { src: 'kutlama-duduk.webp',   cw: 175, ch: 240, ms: 140, snd: 'ses-duduk.mp3' },
-  trampet: { src: 'kutlama-trampet.webp', cw: 162, ch: 240, ms: 170, snd: 'ses-trampet.mp3' },
-  aglama:  { src: 'uzgun-aglama.webp',    cw: 191, ch: 240, ms: 170, snd: 'ses-aglama.mp3' }
+  alkis:   { src: 'kutlama-alkis.webp',   cw: 220, ch: 260, ms: 145, snd: 'ses-alkis.mp3' },
+  duduk:   { src: 'kutlama-duduk.webp',   cw: 220, ch: 260, ms: 145, snd: 'ses-duduk.mp3' },
+  trampet: { src: 'kutlama-trampet.webp', cw: 220, ch: 260, ms: 165, snd: 'ses-trampet.mp3' },
+  aglama:  { src: 'uzgun-aglama.webp',    cw: 220, ch: 260, ms: 170, snd: 'ses-aglama.mp3' }
 };
 var CELEB_WIN = ['alkis', 'duduk', 'trampet'];
 var Celeb = {
@@ -1669,10 +1917,10 @@ var Celeb = {
            '<span class="celeb-sp" style="aspect-ratio:' + c.cw + '/' + c.ch + '"></span></div>';
   },
   frame: function (el, c, f) {
-    var col = f % 6, row = Math.floor(f / 6);
+    var col = f % 4, row = Math.floor(f / 4);
     el.style.backgroundImage = 'url(' + CELEB_PFX + c.src + ')';
-    el.style.backgroundSize = '600% 200%';
-    el.style.backgroundPosition = (col / 5 * 100) + '% ' + (row * 100) + '%';
+    el.style.backgroundSize = '400% 200%';
+    el.style.backgroundPosition = (col / 3 * 100) + '% ' + (row * 100) + '%';
   },
   /* kart açıldıktan sonra: animasyon + ses. quiet: ağlama sesi çalmadan doğrudan döngü (reklam yoktan dönüş) */
   start: function (key, quiet) {
@@ -1686,7 +1934,7 @@ var Celeb = {
       else (function step() {
         if (g !== self.gen || !el.isConnected) return;
         self.frame(el, c, f);
-        f = (f + 1) % 12;
+        f = (f + 1) % 8;
         self.timer = setTimeout(step, c.ms);
       })();
     }
@@ -1755,6 +2003,7 @@ function revealMouse(r, c) {
   playSound('fare');
   S.found++;
   paintCell(r, c);
+  if (!REDUCED && window.SeaFX) SeaFX.burst(r, c, LEVEL.tiles[regionOf(r, c)], true);
   if (S.found >= LEVEL.size) onLevelWon();
   else if (MODE === 'tut') tutOnReveal(r, c);
   updateHud();
@@ -2586,6 +2835,7 @@ $('settings').addEventListener('click', showSettings);
   Ads.updateProfile();
   for (var d = 0; d <= 9; d++) list.push('rakam-' + d + '.webp');
   preload(list, function () {
+    if (window.SeaFX) SeaFX.init();
     if (!P.tutorialDone) startTutorial();
     else startGameLevel(P.level);
   });
@@ -2631,6 +2881,7 @@ function fitLayout() {
     bw = nb;
   }
   stage.style.setProperty('--bw', bw.toFixed(2) + 'px');
+  if (window.SeaFX) SeaFX.resize();
 }
 var fitTimer = 0;
 function fitSoon() { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitLayout(); fitPlaque(); if (overlayOpen) fitCard(); }, 60); }
